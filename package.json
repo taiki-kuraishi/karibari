@@ -11,7 +11,7 @@
       "@better-auth/drizzle-adapter": "1.7.7",
       "@better-auth/mcp": "1.7.7",
       "@better-auth/oauth-provider": "1.7.7",
-      "@cloudflare/vite-plugin": "1.54.9",
+      "@cloudflare/vite-plugin": "1.70.2",
       "@cloudflare/vitest-plugin": "1.9.2",
       "@cloudflare/workers-types": "5.20260918.1",
       "@factory-js/factory": "0.4.2",
