@@ -72,8 +72,10 @@ checks: they never report, and the PR is blocked forever. `check` needs every jo
 with `if: always()`, and fails when `changes` did not succeed or any job failed or was
 cancelled. Skipped jobs count as passing. Register **only `check`** as required.
 
-Matrix entries are per workspace, and each job runs
-`bun run --cwd ${{ matrix.path }} ...`. Set `worker: true` for deploy units and
+Matrix entries are per workspace, and each job runs `bun run --cwd ${{ matrix.path }} ...`,
+except the test step, which runs
+`bunx vp run --filter "./${{ matrix.path }}" --fail-if-no-match test` for the task cache
+(without the flag, a mistyped path passes with no tests). Set `worker: true` for deploy units and
 `worker: false` for tested source packages; only Worker entries run type generation and
 Wrangler dry-run. See `.claude/rules/workspace-packages.md` for the full follow-up list.
 
@@ -87,20 +89,21 @@ unconditional: `apps/viewer` (static assets, no Worker script) is built and dry-
   which pre-allocates a multi-GB `ArrayBuffer` that fails on `ubuntu-slim`'s ~4.9 GB with
   `RangeError: Array buffer allocation failed`. `oxlint` and `oxfmt` are native binaries and
   do not hit this, so only knip needs the larger runner.
-- **`cache-vp-tasks` goes only on jobs that call `vp run`** — today only `lint`. Not on
-  `knip`, which doesn't run through vp at all, and not on `test`, whose every step is a
-  `bun run --cwd <path> <script>` call.
+- **`cache-vp-tasks` goes only on jobs that call `vp run`** — `lint` and `test`. Not on
+  `knip`, which doesn't run through vp at all. Give each job (each matrix entry) its own
+  `purpose`: entries sharing a prefix restore whichever was saved last. `vitest: true` also
+  carries Vitest's `--since-last-run` records and the git tree they were taken from.
 - The cache action's key must **not** include source or lockfile hashes:
 
   ```yaml
-  path: node_modules/.vite/task-cache
-  key: vite-task-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
-  restore-keys: vite-task-${{ runner.os }}-${{ runner.arch }}-
+  key: vite-task-${{ inputs.purpose }}-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+  restore-keys: vite-task-${{ inputs.purpose }}-${{ runner.os }}-${{ runner.arch }}-
   ```
 
   vp fingerprints task inputs itself. Hashing sources into the Actions key makes GitHub
-  skip restores that would have hit. A per-run primary key means `actions/cache` always
-  saves in its post step and `restore-keys` picks the newest compatible entry.
+  skip restores that would have hit. A per-run primary key means `actions/cache` saves in
+  its post step whenever the job succeeded (never a failed run's Vitest records), and
+  `restore-keys` picks the newest compatible entry.
   Restore the cache **after** installing dependencies, before the first `vp run`.
 
 ## mise
@@ -129,18 +132,19 @@ each other's cache.
   runs the `cf-typegen --check` step **before** the tests, so a stale committed
   `worker-configuration.d.ts` fails the job instead of silently type-checking against it.
 
-## Single-package steps use `--cwd`
+## Single-package `bun run` steps use `--cwd`
 
 ```yaml
 # ❌ --filter is for running several packages in parallel; on one package it only adds
 #    output prefixes and elided lines
-- run: bun run --filter @karibari/mcp test
+- run: bun run --filter @karibari/db-factory test
 
 # ✅
-- run: bun run --cwd packages/mcp test
+- run: bun run --cwd packages/db-factory test
 ```
 
 This includes every matrix job. `bun install --filter` is a different flag and unaffected.
+`vp run` has no `--cwd`; its single-package spelling is `--filter "./<path>"`.
 
 ## `${{ }}` never contains shell quoting
 
