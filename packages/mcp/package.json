@@ -8,8 +8,7 @@
     }
   },
   "scripts": {
-    "type-check": "tsc --noEmit",
-    "test": "vitest run"
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "@karibari/api-app": "workspace:*",
