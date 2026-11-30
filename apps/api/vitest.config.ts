@@ -6,7 +6,9 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [cloudflareTest({ wrangler: { configPath: "./wrangler.jsonc" } })],
   test: {
-    testTimeout: 30_000,
+    // No spec imports the app, so the `/health` spec's first request loads all of it.
+    // That load counts against the test timeout (measured 2026-11-30 on CI: 10-60 s per Worker).
+    testTimeout: 120_000,
     silent: "passed-only",
   },
 });
