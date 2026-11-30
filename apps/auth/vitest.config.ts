@@ -8,7 +8,9 @@ export default defineConfig({
   plugins: [cloudflareTest({ wrangler: { configPath: "./wrangler.jsonc" } })],
   test: {
     exclude: [...configDefaults.exclude, "test/vrt/**", "test/e2e/**"],
-    testTimeout: 30_000,
+    // No spec imports the app, so the `/health` spec's first request loads all of it.
+    // That load counts against the test timeout (measured 2026-11-30 on CI: 10-60 s per Worker).
+    testTimeout: 120_000,
     silent: "passed-only",
   },
 });
