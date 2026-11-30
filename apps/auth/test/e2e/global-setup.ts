@@ -43,7 +43,7 @@ function createSecret(args: {
 }
 
 export default function globalSetup(): void {
-  const config = unstable_readConfig({ configPath: "./wrangler.jsonc" });
+  const config = unstable_readConfig({ config: "./wrangler.jsonc" });
   for (const binding of config.secrets_store_secrets ?? []) {
     const value = TEST_SECRET_VALUES[binding.binding];
     if (value === undefined) {
