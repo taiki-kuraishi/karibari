@@ -210,7 +210,7 @@ jobs:
         run: bun run --cwd ${{ matrix.path }} build
       - if: matrix.worker
         run: bun run --cwd ${{ matrix.path }} cf-typegen --check
-      - run: bunx vp run --filter "./${{ matrix.path }}" test
+      - run: bunx vp run --filter "./${{ matrix.path }}" --fail-if-no-match test
         env:
           TEST_AFFECTED_ARGS: "--cache --since-last-run"
       - if: matrix.worker
