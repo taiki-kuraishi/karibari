@@ -51,8 +51,10 @@ Type-aware lint is `oxlint-tsgolint`, whose version tracks TypeScript's
 
 `apps/*` holds deploy units (`api` / `auth` / `remote-mcp` / `viewer`, one Cloudflare Worker
 each). `packages/*` holds source-only internal packages (`@karibari/<name>`, `exports`
-pointing at their sources under `./src`, consumed as source, never bundled). `apps/api`
-exports only `./client`, the typed Hono RPC client its consumers build on. `apps/viewer`
+pointing at their sources under `./src`, consumed as source, never bundled). Each Hono
+Worker's app is one of them, `packages/<name>-app` (`@karibari/<name>-app`); the Worker in
+`apps/<name>` only mounts it (see Worker app conventions). `@karibari/api-app` also exports
+`./client`, the typed Hono RPC client its consumers build on. `apps/viewer`
 deploys static assets only: its `wrangler.jsonc` has no `main`, so wrangler uploads the
 Vite build and the client-side router owns every path. Its SPA calls the api Worker
 cross-origin. `packages/shadcn` holds the shadcn/ui components and the theme stylesheet, so
@@ -65,15 +67,38 @@ same change that adds the workspace consuming it. See `.claude/rules/workspace-p
 
 ## Worker app conventions
 
-- `entry.ts` wires handlers to the app:
+- **The Hono app is a package; the Worker only mounts it.** `packages/<name>-app` holds
+  `server.ts`, routes, middleware and the rest of the app, and reads no Cloudflare runtime
+  API: no `Cloudflare.Env`, no Workers globals, no `cloudflare:*` import. That is what lets
+  its specs run on Node without Miniflare.
+- The app's env type is hand-written in `src/env.ts` (`ApiEnv`, `AuthEnv`, `RemoteMcpEnv`)
+  and exported with `app` from `src/index.ts`. Bindings are typed by the surface the app
+  uses (R2, KV, Secrets Store); `D1Database` is imported as a type from
+  `@cloudflare/workers-types`.
+- `apps/<name>` keeps only what belongs to the deployment: `src/entry.ts`, `wrangler.jsonc`,
+  `worker-configuration.d.ts`, the workerd `/health` spec and `test/env.types.ts`. A Worker's
+  own client side stays there too (`apps/auth`'s SPA, its Vite config, assets and Playwright
+  suites).
+- `entry.ts` mounts the app:
 
   ```ts
-  export default { fetch: app.fetch } satisfies ExportedHandler<Cloudflare.Env>;
+  export default {
+    fetch: async (request, env, ctx) => await app.fetch(request, env satisfies ApiEnv, ctx),
+  } satisfies ExportedHandler<Cloudflare.Env>;
   ```
+
+  `satisfies` is what checks the `wrangler.jsonc` bindings against the env the app reads:
+  `{ fetch: app.fetch }` alone accepts `{}`.
+- `test/env.types.ts` compares the hand-written env with the generated `Cloudflare.Env` at
+  compile time: binding names both ways, so an added or removed binding fails `tsc`, and
+  assignability from the generated side.
 - `server.ts` starts with `export const app = new Hono<HonoEnv>()` and mounts routes and
   middleware in a **single method chain** (breaking the chain loses Hono's RPC type
-  inference). `HonoEnv` is defined there; routes import it with `import type` — a value
-  import creates a runtime cycle.
+  inference). Routes and middleware import `HonoEnv` with `import type` — a value import
+  creates a runtime cycle.
+- Dependencies are injected with `Object.assign(c.env, …)` in a middleware. A dependency a
+  spec swaps is read as `c.env.<name> ?? <production value>` (`db`, `authDatabase`), so the
+  spec passes it in the env.
 - Naming: routes end in `Route`, middleware in `Middleware`.
 
 ## Testing
@@ -81,15 +106,19 @@ same change that adds the workspace consuming it. See `.claude/rules/workspace-p
 - Use `toStrictEqual` for exact object and array equality assertions.
 - Keep spec declarations inside the narrowest `describe` / test scope that uses them.
 - Keep one-off scenario setup and requests inline; reserve `test/helpers` for infrastructure shared across spec files.
-- Workers that touch real bindings: `vitest` + `@cloudflare/vitest-plugin` (the package
-  formerly named `@cloudflare/vitest-pool-workers`), configured in the app's
-  `vitest.config.ts` against the **same `wrangler.jsonc` used for `wrangler deploy`** —
-  there is no separate test config. Drive the Worker through
-  `exports.default.fetch()` from `cloudflare:workers`.
+- App packages (`packages/*-app`): plain `vitest` on Node, driving `app.fetch()`. The
+  bindings are swapped in `test/helpers/test-env.ts`: D1 by in-memory libSQL migrated with the
+  same migrations production runs (one database per spec file), R2 and KV by in-memory or
+  stub objects, and the Secrets Store by fixed test values.
+- Workers (`apps/*`): `vitest` + `@cloudflare/vitest-plugin` (the package formerly named
+  `@cloudflare/vitest-pool-workers`), configured in the app's `vitest.config.ts` against the
+  **same `wrangler.jsonc` used for `wrangler deploy`** — there is no separate test config.
+  Drive the Worker through `exports.default.fetch()` from `cloudflare:workers`. Only the
+  `/health` spec lives there; route and middleware specs belong to the app package.
 - `vitest.config.ts` imports from plain `vitest/config`, never from `vite-plus`. Vite+ is
   only a task runner here, so an app keeps working if vp is removed.
 - Set `testTimeout` explicitly when the worker has to boot: vitest's 5 s default does not
-  fit workerd start-up on a 1 vCPU runner.
+  fit workerd start-up on a 1 vCPU runner. App packages on Node do not need it.
 - Do not set `reporters`; set `silent: "passed-only"` only. Leaving reporters unset is what
   selects the MinimalReporter for agents and the github-actions reporter in CI.
 

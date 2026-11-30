@@ -6,15 +6,19 @@ Rules for adding, removing, or renaming a **Bun workspace package** (any `apps/*
 ## Layout
 
 - `apps/*` — thin deploy units: `api` / `auth` / `remote-mcp` / `viewer`, one
-  Cloudflare Worker each: wiring and routes, not reusable logic.
+  Cloudflare Worker each: Worker configuration and the Worker's own client side (`apps/auth`'s
+  SPA, `apps/viewer`), not the Hono app or reusable logic.
 - `packages/*` — source-only internal packages named `@karibari/<name>`, whose `exports`
   point at their sources under `./src` (`.ts`, plus `.tsx` and the stylesheet for
   `packages/shadcn`) — they are consumed as source and never bundled.
-- A deploy unit that runs code holds a `wrangler.jsonc` with `main`. Its `exports` is limited
-  to what other workspaces consume: `apps/api` exports only `./client`, the typed Hono RPC
-  client. `apps/viewer` is the deliberate exception to `main`: it declares static `assets`
-  and no script, because the SPA is the whole deployment, and it reaches the api Worker
-  cross-origin.
+- `packages/<name>-app` — the Hono app of the `apps/<name>` Worker (`api-app` /
+  `auth-app` / `remote-mcp-app`); a new Hono Worker gets both workspaces (see `AGENTS.md` →
+  Worker app conventions).
+- A deploy unit that runs code holds a `wrangler.jsonc` with `main` and exports nothing:
+  other workspaces import from its app package (`@karibari/api-app/client` is the typed Hono
+  RPC client). `apps/viewer` is the deliberate exception to `main`: it declares static
+  `assets` and no script, because the SPA is the whole deployment, and it reaches the api
+  Worker cross-origin.
 - `packages/shadcn` owns the shadcn/ui components and the theme stylesheet
   (`@karibari/shadcn/globals.css`). Every app keeps its own `components.json`: its `ui` and
   `utils` aliases point at the package, and its `tailwind.css` points at the package
@@ -32,7 +36,8 @@ Adding a package is not just a directory. Follow every item that applies:
 2. **`knip.config.ts` → `workspaces`** — add an entry. Knip only special-cases the `node:`
    protocol, so a Worker importing `cloudflare:workers` reads as a dependency literally
    named `cloudflare`; those workspaces need
-   `ignoreDependencies: ["cloudflare"]`.
+   `ignoreDependencies: ["cloudflare"]`. A Worker's `test/env.types.ts` is read by `tsc`
+   alone, so it also needs `entry: ["test/env.types.ts"]`.
 3. **`.github/workflows/ci.yml` → the `test` job matrix** — add `{ name, path, worker }`.
    The matrix is keyed per workspace and each job runs `bun run --cwd ${{ matrix.path }} ...`,
    so a workspace missing from the matrix has **its tests silently never run**. Set
