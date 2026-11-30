@@ -3,9 +3,12 @@ import type { MiddlewareHandler } from "hono";
 
 import { createAuthDatabase, createBetterAuth } from "@karibari/better-auth";
 
+import type { AuthEnv } from "../env";
+
 export interface HonoEnv {
-  Bindings: Cloudflare.Env & {
+  Bindings: AuthEnv & {
     auth: BetterAuth;
+    authDatabase: ReturnType<typeof createAuthDatabase>;
   };
 }
 
@@ -15,7 +18,7 @@ export const injectDependenciesMiddleware: MiddlewareHandler<HonoEnv> = async (c
     // An empty `basePath` therefore leaves every route at "/" and the `/api/auth/*` mount 404s.
     basePath: "/api/auth",
     baseURL: c.env.BETTER_AUTH_URL,
-    database: createAuthDatabase(c.env.DB),
+    database: c.env.authDatabase ?? createAuthDatabase(c.env.DB),
     tokenExchangeClientIds: c.env.TOKEN_EXCHANGE_CLIENT_IDS.split(",")
       .map((id) => id.trim())
       .filter((id) => id !== ""),

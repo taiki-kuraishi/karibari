@@ -1,27 +1,22 @@
-import {
-  apiAudience,
-  config,
-  createAuthDatabase,
-  mcpAudience,
-  tokenExchangeGrantType,
-} from "@karibari/better-auth";
+import { apiAudience, config, mcpAudience, tokenExchangeGrantType } from "@karibari/better-auth";
 import { betterAuth } from "better-auth";
 import { testUtils } from "better-auth/plugins";
-import { env, exports } from "cloudflare:workers";
 import * as v from "valibot";
 import { afterEach, describe, expect, test } from "vitest";
+
+import { env, fetchApp } from "./helpers/test-env";
 
 const accessTokenType = "urn:ietf:params:oauth:token-type:access_token";
 const redirectUri = "http://localhost:9999/cb";
 const origin = "https://auth.karibari.com";
 const tokenUrl = `${origin}/api/auth/oauth2/token`;
 
-// Same secret the setup file seeds into the Secrets Store, so cookies signed here are valid in the Worker.
+// Same secret the app reads from the test env, so cookies signed here are valid in the app.
 const testAuth = betterAuth({
   ...config,
   basePath: "/api/auth",
   baseURL: origin,
-  database: createAuthDatabase(env.DB),
+  database: env.authDatabase,
   plugins: [...config.plugins, testUtils()],
   secret: await env.BETTER_AUTH_SECRET.get(),
 });
@@ -33,7 +28,7 @@ const consentSchema = v.object({
 });
 
 const post = async (path: string, body: BodyInit, headers: Record<string, string>) =>
-  exports.default.fetch(
+  fetchApp(
     new Request(`${origin}/api/auth${path}`, {
       method: "POST",
       headers: new Headers({ origin, ...headers }),
@@ -125,7 +120,7 @@ const issueMcpToken = async () => {
   })) {
     authorizeUrl.searchParams.set(key, value);
   }
-  const authorized = await exports.default.fetch(
+  const authorized = await fetchApp(
     new Request(authorizeUrl, { headers: session, redirect: "manual" }),
   );
   const oauthQuery = new URL(authorized.headers.get("location") ?? "", origin).search;
@@ -170,7 +165,7 @@ const exchange = async (args: {
     headers.set("authorization", `Basic ${btoa(`${args.client.clientId}:${secret}`)}`);
   }
 
-  return exports.default.fetch(
+  return fetchApp(
     new Request(tokenUrl, {
       method: "POST",
       headers,

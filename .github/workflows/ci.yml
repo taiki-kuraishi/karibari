@@ -185,6 +185,9 @@ jobs:
           - name: remote-mcp-app
             path: packages/remote-mcp-app
             worker: false
+          - name: auth-app
+            path: packages/auth-app
+            worker: false
           - name: db-factory
             path: packages/db-factory
             worker: false

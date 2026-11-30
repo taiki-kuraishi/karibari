@@ -10,7 +10,7 @@ wherever a `fetch` handler can be mounted; the Worker only mounts it.
   middleware, the env type the app reads (`ApiEnv`), and the typed RPC client
   (`@karibari/api-app/client`).
 - Out: Worker configuration and bindings (`apps/api`), the database schema and migrations
-  (`@karibari/db`), the auth server (`apps/auth`).
+  (`@karibari/db`), the auth server (`@karibari/auth-app`).
 
 ## Usage
 

@@ -1,0 +1,29 @@
+{
+  "name": "@karibari/auth-app",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/valibot-validator": "catalog:",
+    "@karibari/better-auth": "workspace:*",
+    "better-auth": "catalog:",
+    "hono": "catalog:",
+    "valibot": "catalog:"
+  },
+  "devDependencies": {
+    "@better-auth/drizzle-adapter": "catalog:",
+    "@cloudflare/workers-types": "catalog:",
+    "@libsql/client": "catalog:",
+    "drizzle-orm": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
+  }
+}

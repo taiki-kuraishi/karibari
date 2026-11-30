@@ -13,8 +13,7 @@
   },
   "dependencies": {
     "@better-auth/oauth-provider": "catalog:",
-    "@hono/valibot-validator": "catalog:",
-    "@karibari/better-auth": "workspace:*",
+    "@karibari/auth-app": "workspace:*",
     "@karibari/shadcn": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
@@ -23,12 +22,12 @@
     "lucide-react": "catalog:",
     "nuqs": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "valibot": "catalog:"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "catalog:",
     "@cloudflare/vitest-plugin": "catalog:",
+    "@karibari/better-auth": "workspace:*",
     "@playwright/test": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",

@@ -11,7 +11,7 @@ the Worker only mounts it.
   `/.well-known/oauth-protected-resource/mcp`, `/health`, and the env type the app reads
   (`RemoteMcpEnv`).
 - Out: Worker configuration and bindings (`apps/remote-mcp`), the MCP tools and their api calls
-  (`@karibari/mcp`), issuing tokens (`apps/auth`).
+  (`@karibari/mcp`), issuing tokens (`@karibari/auth-app`).
 
 ## Usage
 
