@@ -1,7 +1,7 @@
 import { defineConfig } from "vite-plus";
 
 // Workspace task runner config for `vp run`. Replaces Turborepo.
-// `vp run -r <task>` runs a script in every workspace that defines it.
+// `vp run -r <task>` runs a script, or a `run.tasks` entry, in every workspace that defines it.
 // Dependency order comes from each package.json's `dependencies`.
 export default defineConfig({
   run: {
