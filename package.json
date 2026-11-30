@@ -70,7 +70,7 @@
     "test": "vp run -r test"
   },
   "devDependencies": {
-    "@types/node": "26.4.0",
+    "@types/node": "26.6.11",
     "knip": "6.32.3",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
