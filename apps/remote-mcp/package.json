@@ -9,13 +9,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@better-auth/mcp": "catalog:",
-    "@better-auth/oauth-provider": "catalog:",
-    "@karibari/mcp": "workspace:*",
-    "@modelcontextprotocol/sdk": "catalog:",
-    "better-auth": "catalog:",
-    "better-result": "catalog:",
-    "hono": "catalog:",
+    "@karibari/remote-mcp-app": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

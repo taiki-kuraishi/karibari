@@ -1,13 +1,12 @@
-import { exports } from "cloudflare:workers";
 import { expect, test } from "vitest";
+
+import { fetchApp } from "./helpers/test-env";
 
 test("POST /mcp without a bearer token is 401 with a WWW-Authenticate challenge", async () => {
   // Arrange
 
   // Act
-  const response = await exports.default.fetch(
-    new Request("http://remote-mcp/mcp", { method: "POST" }),
-  );
+  const response = await fetchApp(new Request("http://remote-mcp/mcp", { method: "POST" }));
 
   // Assert
   expect(response.status).toBe(401);
