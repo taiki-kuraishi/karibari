@@ -118,7 +118,9 @@ same change that adds the workspace consuming it. See `.claude/rules/workspace-p
 - `vitest.config.ts` imports from plain `vitest/config`, never from `vite-plus`. Vite+ is
   only a task runner here, so an app keeps working if vp is removed.
 - Set `testTimeout` explicitly when the worker has to boot: vitest's 5 s default does not
-  fit workerd start-up on a 1 vCPU runner. App packages on Node do not need it.
+  fit workerd start-up on a 1 vCPU runner. A Worker's `/health` spec also loads the whole
+  app on its first request, since no other spec imports it (see the comment in each
+  `apps/*/vitest.config.ts`). App packages on Node do not need it.
 - Do not set `reporters`; set `silent: "passed-only"` only. Leaving reporters unset is what
   selects the MinimalReporter for agents and the github-actions reporter in CI.
 
