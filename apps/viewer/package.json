@@ -9,7 +9,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@karibari/api": "workspace:*",
+    "@karibari/api-app": "workspace:*",
     "@karibari/api-query": "workspace:*",
     "@karibari/auth-query": "workspace:*",
     "@karibari/shadcn": "workspace:*",

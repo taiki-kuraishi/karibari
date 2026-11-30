@@ -1,4 +1,4 @@
-import type { ApiClient } from "@karibari/api/client";
+import type { ApiClient } from "@karibari/api-app/client";
 import type { UseQueryOptions } from "@tanstack/react-query";
 import type { InferResponseType } from "hono/client";
 

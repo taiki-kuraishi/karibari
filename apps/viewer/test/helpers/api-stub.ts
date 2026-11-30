@@ -2,7 +2,7 @@ import type { Page, Route } from "@playwright/test";
 
 import type { apiClient } from "@/lib/api-client";
 
-// `@karibari/api/client` exports no named response types, so read the body type off the endpoint.
+// `@karibari/api-app/client` exports no named response types, so read the body type off the endpoint.
 type ResponseBody<Endpoint> = Endpoint extends (
   ...args: never[]
 ) => Promise<{ json: () => Promise<infer Body> }>

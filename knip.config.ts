@@ -13,7 +13,8 @@ export default {
     // Knip only special-cases the `node:` protocol, so a Worker importing
     // `cloudflare:workers` reads as a dependency literally named `cloudflare`.
     "apps/remote-mcp": { ignoreDependencies: ["cloudflare"] },
-    "apps/api": { ignoreDependencies: ["cloudflare"] },
+    // `test/env.types.ts` is read by `tsc` alone, and nothing imports it.
+    "apps/api": { ignoreDependencies: ["cloudflare"], entry: ["test/env.types.ts"] },
     // The Playwright plugin is off because loading `vrt.playwright.config.ts` throws without
     // `PW_TEST_CONNECT_WS_ENDPOINT` (VRT must run against the Docker browser server).
     // Narrowing `playwright.config` cannot avoid it: knip also picks up config files from the
@@ -37,6 +38,7 @@ export default {
     "packages/db-factory": { ignoreDependencies: ["cloudflare"] },
     "packages/db": {},
     "packages/mcp": {},
+    "packages/api-app": {},
     "packages/api-query": {},
     "packages/auth-query": {},
   },
