@@ -149,6 +149,7 @@ jobs:
       - run: git diff --exit-code -- mise.lock
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/cache-vp-tasks
+        with: { purpose: lint }
       - run: bun dedupe --check
       # Raw commands, not `mise run`: per-step timing is the reason. --fix is never used
       # here, or a violation would be rewritten into a green run.
@@ -157,12 +158,14 @@ jobs:
       # `-r` covers the root package as well, so this is the only type-check step needed.
       - run: bunx vp run -r type-check
 
-  # One matrix entry per workspace that has a `test` script, so a new workspace is
+  # One matrix entry per workspace that has a `test` script or task, so a new workspace is
   # picked up by adding a single entry. Each job stays in its own package directory
-  # with `--cwd`, which is what keeps the deploy bundle and the test bundle identical.
+  # with `--cwd` (`--filter` for `vp run`), which is what keeps the deploy bundle and the test
+  # bundle identical.
   #
-  # No cache-vp-tasks step: every step here runs a package script directly and never
-  # goes through `vp run`, so there is no task cache to restore.
+  # `vp run` skips the tests when the package's task cache still matches. On a PR, a package
+  # whose `test` task declares TEST_AFFECTED_ARGS also runs only the tests that reach a file
+  # changed against the base (Vitest `--changed`, git provider).
   test:
     needs: changes
     if: needs.changes.outputs.test == 'true'
@@ -199,15 +202,24 @@ jobs:
             worker: false
     name: test (${{ matrix.name }})
     steps:
+      # `--changed origin/<base>` diffs against the base branch, so the PR needs its history.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: ./.github/actions/setup-mise
         with: { install_args: "bun" }
       - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/cache-vp-tasks
+        with: { purpose: "test-${{ matrix.name }}" }
       - if: matrix.build
         run: bun run --cwd ${{ matrix.path }} build
       - if: matrix.worker
         run: bun run --cwd ${{ matrix.path }} cf-typegen --check
-      - run: bun run --cwd ${{ matrix.path }} test
+      - run: bunx vp run --filter "./${{ matrix.path }}" --fail-if-no-match test
+        env:
+          # PRs run only the tests whose module graph reaches a file changed against the base;
+          # main pushes run every test the task cache does not skip.
+          TEST_AFFECTED_ARGS: ${{ github.event_name == 'pull_request' && format('--changed origin/{0}', github.base_ref) || '' }}
       - if: matrix.worker
         run: bun run --cwd ${{ matrix.path }} wrangler deploy --dry-run --outdir "$RUNNER_TEMP/${{ matrix.name }}-dist"
 

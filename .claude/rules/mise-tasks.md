@@ -19,6 +19,7 @@ Current set:
 | `cf-typegen` | `bunx vp run -r cf-typegen` — rewrites `apps/*/worker-configuration.d.ts` |
 | `terraform:init` / `terraform:plan` / `terraform:apply` | Terraform in `infra/env/prod`; see `infra/AGENTS.md` |
 | `test` | `bunx vp run -r test` |
+| `test:affected` | `bunx vp run -r test` with `TEST_AFFECTED_ARGS="--cache --since-last-run"`; which packages narrow, and why, is in `AGENTS.md` |
 | `test:vrt` | auth client visual regression (`build` → `playwright test`) |
 | `test:e2e` | auth client and viewer SPA E2E (`build` → `playwright test`; local Chromium, no Docker) |
 
