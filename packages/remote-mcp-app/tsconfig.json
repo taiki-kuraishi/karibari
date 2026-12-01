@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    // Fetch, Request and Response come from the DOM lib, not the Workers globals.
+    "lib": ["ESNext", "DOM"],
+    // `node` covers the specs, which run on Node.
+    "types": ["node"]
+  },
+  "include": ["src", "test", "./*.ts"]
+}

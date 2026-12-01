@@ -1,6 +1,5 @@
+import { type RemoteMcpEnv, app } from "@karibari/remote-mcp-app";
 import { z } from "zod";
-
-import { app } from "./server";
 
 // Better-auth's zod usage put zod's classic module in an import cycle.
 // Esbuild's lazy init for that cycle isn't reentrancy-safe.
@@ -11,4 +10,8 @@ import { app } from "./server";
 // This forces that init to finish, uninterrupted, before anything re-enters it.
 void z.string();
 
-export default { fetch: app.fetch } satisfies ExportedHandler<Cloudflare.Env>;
+export default {
+  // `satisfies` checks the wrangler.jsonc bindings against the env the app reads:
+  // `app.fetch` alone would accept `{}`.
+  fetch: async (request, env, ctx) => await app.fetch(request, env satisfies RemoteMcpEnv, ctx),
+} satisfies ExportedHandler<Cloudflare.Env>;

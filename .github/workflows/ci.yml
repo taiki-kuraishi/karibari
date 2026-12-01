@@ -182,6 +182,9 @@ jobs:
           - name: api-app
             path: packages/api-app
             worker: false
+          - name: remote-mcp-app
+            path: packages/remote-mcp-app
+            worker: false
           - name: db-factory
             path: packages/db-factory
             worker: false

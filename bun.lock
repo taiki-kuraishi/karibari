@@ -67,13 +67,7 @@
     "apps/remote-mcp": {
       "name": "@karibari/remote-mcp",
       "dependencies": {
-        "@better-auth/mcp": "catalog:",
-        "@better-auth/oauth-provider": "catalog:",
-        "@karibari/mcp": "workspace:*",
-        "@modelcontextprotocol/sdk": "catalog:",
-        "better-auth": "catalog:",
-        "better-result": "catalog:",
-        "hono": "catalog:",
+        "@karibari/remote-mcp-app": "workspace:*",
         "zod": "catalog:",
       },
       "devDependencies": {
@@ -214,6 +208,25 @@
       "dependencies": {
         "@karibari/api-app": "workspace:*",
         "@modelcontextprotocol/sdk": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "vitest": "catalog:",
+      },
+      "peerDependencies": {
+        "typescript": "catalog:",
+      },
+    },
+    "packages/remote-mcp-app": {
+      "name": "@karibari/remote-mcp-app",
+      "dependencies": {
+        "@better-auth/mcp": "catalog:",
+        "@better-auth/oauth-provider": "catalog:",
+        "@karibari/mcp": "workspace:*",
+        "@modelcontextprotocol/sdk": "catalog:",
+        "better-auth": "catalog:",
+        "better-result": "catalog:",
+        "hono": "catalog:",
         "zod": "catalog:",
       },
       "devDependencies": {
@@ -594,6 +607,8 @@
     "@karibari/mcp": ["@karibari/mcp@workspace:packages/mcp"],
 
     "@karibari/remote-mcp": ["@karibari/remote-mcp@workspace:apps/remote-mcp"],
+
+    "@karibari/remote-mcp-app": ["@karibari/remote-mcp-app@workspace:packages/remote-mcp-app"],
 
     "@karibari/shadcn": ["@karibari/shadcn@workspace:packages/shadcn"],
 

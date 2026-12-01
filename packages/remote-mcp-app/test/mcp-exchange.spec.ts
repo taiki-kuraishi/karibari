@@ -1,5 +1,6 @@
-import { env, exports } from "cloudflare:workers";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
+
+import { env, fetchApp } from "./helpers/test-env";
 
 const authOrigin = "https://auth.karibari.com";
 const issuer = `${authOrigin}/api/auth`;
@@ -91,7 +92,7 @@ const mockNetwork = (exchange: () => Response | Promise<Response>) => {
 };
 
 const callListProjects = async () =>
-  exports.default.fetch(
+  fetchApp(
     new Request("http://remote-mcp/mcp", {
       body: JSON.stringify({
         id: 1,
