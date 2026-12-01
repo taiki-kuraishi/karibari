@@ -35,8 +35,7 @@
       "name": "@karibari/auth",
       "dependencies": {
         "@better-auth/oauth-provider": "catalog:",
-        "@hono/valibot-validator": "catalog:",
-        "@karibari/better-auth": "workspace:*",
+        "@karibari/auth-app": "workspace:*",
         "@karibari/shadcn": "workspace:*",
         "@tanstack/react-query": "catalog:",
         "@tanstack/react-router": "catalog:",
@@ -46,11 +45,11 @@
         "nuqs": "catalog:",
         "react": "catalog:",
         "react-dom": "catalog:",
-        "valibot": "catalog:",
       },
       "devDependencies": {
         "@cloudflare/vite-plugin": "catalog:",
         "@cloudflare/vitest-plugin": "catalog:",
+        "@karibari/better-auth": "workspace:*",
         "@playwright/test": "catalog:",
         "@tailwindcss/vite": "catalog:",
         "@types/react": "catalog:",
@@ -145,6 +144,26 @@
       "peerDependencies": {
         "@tanstack/react-query": "catalog:",
         "react": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
+    "packages/auth-app": {
+      "name": "@karibari/auth-app",
+      "dependencies": {
+        "@hono/valibot-validator": "catalog:",
+        "@karibari/better-auth": "workspace:*",
+        "better-auth": "catalog:",
+        "hono": "catalog:",
+        "valibot": "catalog:",
+      },
+      "devDependencies": {
+        "@better-auth/drizzle-adapter": "catalog:",
+        "@cloudflare/workers-types": "catalog:",
+        "@libsql/client": "catalog:",
+        "drizzle-orm": "catalog:",
+        "vitest": "catalog:",
+      },
+      "peerDependencies": {
         "typescript": "catalog:",
       },
     },
@@ -595,6 +614,8 @@
     "@karibari/api-query": ["@karibari/api-query@workspace:packages/api-query"],
 
     "@karibari/auth": ["@karibari/auth@workspace:apps/auth"],
+
+    "@karibari/auth-app": ["@karibari/auth-app@workspace:packages/auth-app"],
 
     "@karibari/auth-query": ["@karibari/auth-query@workspace:packages/auth-query"],
 

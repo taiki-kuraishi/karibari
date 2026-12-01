@@ -24,7 +24,12 @@ export default {
     // Update `entry` whenever either config changes them.
     "apps/auth": {
       ignoreDependencies: ["cloudflare"],
-      entry: ["test/e2e/global-setup.ts", "test/e2e/**/*.spec.ts", "test/vrt/**/*.spec.ts"],
+      entry: [
+        "test/e2e/global-setup.ts",
+        "test/e2e/**/*.spec.ts",
+        "test/vrt/**/*.spec.ts",
+        "test/env.types.ts",
+      ],
       playwright: false,
     },
     "apps/viewer": {},
@@ -40,6 +45,7 @@ export default {
     "packages/mcp": {},
     "packages/api-app": {},
     "packages/remote-mcp-app": {},
+    "packages/auth-app": {},
     "packages/api-query": {},
     "packages/auth-query": {},
   },
