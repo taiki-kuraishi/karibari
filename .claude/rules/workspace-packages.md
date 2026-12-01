@@ -39,10 +39,12 @@ Adding a package is not just a directory. Follow every item that applies:
    `ignoreDependencies: ["cloudflare"]`. A Worker's `test/env.types.ts` is read by `tsc`
    alone, so it also needs `entry: ["test/env.types.ts"]`.
 3. **`.github/workflows/ci.yml` → the `test` job matrix** — add `{ name, path, worker }`.
-   The matrix is keyed per workspace and each job runs `bun run --cwd ${{ matrix.path }} ...`,
+   The matrix is keyed per workspace and each job runs `bun run --cwd ${{ matrix.path }} ...`
+   except the test step, which goes through `vp run` (see `.github/AGENTS.md`),
    so a workspace missing from the matrix has **its tests silently never run**. Set
    `worker: true` for deploy units (`cf-typegen --check` + test + Wrangler dry-run) and
-   `worker: false` for source packages (test only). Define `test` for workspaces in the
+   `worker: false` for source packages (test only). Define `test` (a script, or a
+   `run.tasks.test` in the package's `vite.config.ts`) for workspaces in the
    matrix and `type-check` for every workspace; the lint job's `vp run -r type-check`
    discovers the latter automatically. Workspaces without tests stay out of the matrix; a
    deploy unit with no unit tests therefore keeps its `build` and Wrangler dry-run steps in
