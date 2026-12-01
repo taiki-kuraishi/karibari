@@ -1,13 +1,21 @@
 name: Cache Vite+ task cache
-description: Restore (and save in post) vp run's task cache at node_modules/.vite/task-cache.
+description: >
+  Restore vp run's task cache at node_modules/.vite/task-cache, and save it in the post step
+  when the job succeeded. Call after setup-bun, before the first `vp run`.
+
+inputs:
+  purpose:
+    description: >
+      Cache namespace, one per job (matrix entry included). Jobs that share a prefix restore
+      whichever entry was saved last, which may hold none of this job's tasks.
+    required: true
 
 runs:
   using: "composite"
   steps:
-    # Rolling per-run primary key + os/arch restore prefix: every run saves a fresh
+    # Rolling per-run primary key + purpose/os/arch restore prefix: every run saves a fresh
     # immutable entry (task-cache content changes each run) and restores the newest
-    # compatible one. The combined cache action saves in the post step (always a miss
-    # on the run-id key, so it always saves).
+    # compatible one. actions/cache saves in its post step only when the job succeeded.
     #
     # The key deliberately carries NO source or lockfile hash. vp fingerprints task inputs
     # itself; hashing sources here would make GitHub skip restores that would have hit.
@@ -15,5 +23,5 @@ runs:
     - uses: actions/cache@v6
       with:
         path: node_modules/.vite/task-cache
-        key: vite-task-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
-        restore-keys: vite-task-${{ runner.os }}-${{ runner.arch }}-
+        key: vite-task-${{ inputs.purpose }}-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: vite-task-${{ inputs.purpose }}-${{ runner.os }}-${{ runner.arch }}-
