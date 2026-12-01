@@ -41,7 +41,7 @@ It is source-only: `exports` point at `./src`, apps consume it as source, and no
   nor reads `error`.
 - The provider takes the api client, not an origin. The app renders `ApiQueryProvider` inside
   its own `QueryClientProvider`.
-- Import `@karibari/api` as a type only (`import type`). `@tanstack/react-query` and `react` are
+- Import `@karibari/api-app/client` as a type only (`import type`). `@tanstack/react-query` and `react` are
   peers; their versions live in the root catalog.
 - The package has no tests; `bun run --cwd packages/api-query type-check` is its only gate.
 - A mutation hook is named `use-<verb>-<resource>-mutation.ts` (`use-rename-project-mutation.ts`).
