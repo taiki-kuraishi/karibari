@@ -87,6 +87,9 @@ unconditional: `apps/viewer` (static assets, no Worker script) is built and dry-
   which pre-allocates a multi-GB `ArrayBuffer` that fails on `ubuntu-slim`'s ~4.9 GB with
   `RangeError: Array buffer allocation failed`. `oxlint` and `oxfmt` are native binaries and
   do not hit this, so only knip needs the larger runner.
+- **`lint`, `test` and `db-drift` run on `ubuntu-latest`.** On `ubuntu-slim` the
+  `setup-bun` post step saving a fresh bun install cache (any `bun.lock` change) outlasted
+  the job timeout. The repo is public, so standard runners cost nothing.
 - **`cache-vp-tasks` goes only on jobs that call `vp run`** — today only `lint`. Not on
   `knip`, which doesn't run through vp at all, and not on `test`, whose every step is a
   `bun run --cwd <path> <script>` call.

@@ -127,10 +127,13 @@ jobs:
               - ".github/workflows/ci.yml"
               - ".github/actions/**"
 
+  # lint, test and db-drift run on ubuntu-latest: on ubuntu-slim (1 vCPU) a bun.lock change
+  # makes setup-bun's post step save a new ~/.bun/install/cache, and that save ran past the
+  # job timeout (lint on #70, test (mcp) on #69) after every real step had passed.
   lint:
     needs: changes
     if: needs.changes.outputs.lint == 'true'
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -163,7 +166,7 @@ jobs:
   test:
     needs: changes
     if: needs.changes.outputs.test == 'true'
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       matrix:
@@ -337,7 +340,7 @@ jobs:
   db-drift:
     needs: changes
     if: needs.changes.outputs.db == 'true'
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
