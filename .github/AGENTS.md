@@ -83,29 +83,6 @@ A deploy unit with no unit tests has no matrix entry at all, because the `test` 
 unconditional: `apps/viewer` (static assets, no Worker script) is built and dry-run in the
 `e2e` job instead, which is where its suite builds it anyway.
 
-## Runner size and the vp task cache
-
-- **`knip` runs on `ubuntu-latest`, not `ubuntu-slim`.** knip parses with `oxc-parser`,
-  which pre-allocates a multi-GB `ArrayBuffer` that fails on `ubuntu-slim`'s ~4.9 GB with
-  `RangeError: Array buffer allocation failed`. `oxlint` and `oxfmt` are native binaries and
-  do not hit this, so only knip needs the larger runner.
-- **`cache-vp-tasks` goes only on jobs that call `vp run`** — `lint` and `test`. Not on
-  `knip`, which doesn't run through vp at all. Give each job (each matrix entry) its own
-  `purpose`: entries sharing a prefix restore whichever was saved last. The test job
-  checks out with `fetch-depth: 0` so Vitest `--changed origin/<base>` can diff on PRs.
-- The cache action's key must **not** include source or lockfile hashes:
-
-  ```yaml
-  key: vite-task-${{ inputs.purpose }}-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
-  restore-keys: vite-task-${{ inputs.purpose }}-${{ runner.os }}-${{ runner.arch }}-
-  ```
-
-  vp fingerprints task inputs itself. Hashing sources into the Actions key makes GitHub
-  skip restores that would have hit. A per-run primary key means `actions/cache` saves in
-  its post step whenever the job succeeded, and
-  `restore-keys` picks the newest compatible entry.
-  Restore the cache **after** installing dependencies, before the first `vp run`.
-
 ## mise
 
 `jdx/mise-action` must always be given `install_args:`. Without it, every tool in
