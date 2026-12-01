@@ -15,7 +15,7 @@ runs:
   steps:
     # Rolling per-run primary key + purpose/os/arch restore prefix: every run saves a fresh
     # immutable entry (task-cache content changes each run) and restores the newest
-    # compatible one. actions/cache saves in its post step only when the job succeeded.
+    # compatible one.
     #
     # The key deliberately carries NO source or lockfile hash. vp fingerprints task inputs
     # itself; hashing sources here would make GitHub skip restores that would have hit.

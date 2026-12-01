@@ -1,6 +1,3 @@
-// Type-only import: the server module must not enter the client bundle.
-import type { app } from "@karibari/auth-app";
+import { createAuthApiClient } from "@karibari/auth-app/client";
 
-import { hc } from "hono/client";
-
-export const apiClient = hc<typeof app>("/");
+export const apiClient = createAuthApiClient("/");

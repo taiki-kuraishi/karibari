@@ -36,7 +36,11 @@ class MemoryHtmlBucket implements HtmlBucket {
   public async get(key: string) {
     const value = this.#objects.get(key);
 
-    return value === undefined ? null : { text: async () => value };
+    if (value === undefined) {
+      return null;
+    }
+
+    return { text: async () => value };
   }
 
   public async list(options: { prefix: string }) {

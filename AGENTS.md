@@ -78,10 +78,8 @@ same change that adds the workspace consuming it. See `.claude/rules/workspace-p
   `server.ts`, routes, middleware and the rest of the app, and reads no Cloudflare runtime
   API: no `Cloudflare.Env`, no Workers globals, no `cloudflare:*` import. That is what lets
   its specs run on Node without Miniflare.
-- The app's env type is hand-written in `src/env.ts` (`ApiEnv`, `AuthEnv`, `RemoteMcpEnv`)
-  and exported with `app` from `src/index.ts`. Bindings are typed by the surface the app
-  uses (R2, KV, Secrets Store); `D1Database` is imported as a type from
-  `@cloudflare/workers-types`.
+- The app's env type is hand-written in the app package, and the Worker checks it against
+  the generated `Cloudflare.Env`.
 - `apps/<name>` keeps only what belongs to the deployment: `src/entry.ts`, `wrangler.jsonc`,
   `worker-configuration.d.ts`, the workerd `/health` spec and `test/env.types.ts`. A Worker's
   own client side stays there too (`apps/auth`'s SPA, its Vite config, assets and Playwright
@@ -96,9 +94,6 @@ same change that adds the workspace consuming it. See `.claude/rules/workspace-p
 
   `satisfies` is what checks the `wrangler.jsonc` bindings against the env the app reads:
   `{ fetch: app.fetch }` alone accepts `{}`.
-- `test/env.types.ts` compares the hand-written env with the generated `Cloudflare.Env` at
-  compile time: binding names both ways, so an added or removed binding fails `tsc`, and
-  assignability from the generated side.
 - `server.ts` starts with `export const app = new Hono<HonoEnv>()` and mounts routes and
   middleware in a **single method chain** (breaking the chain loses Hono's RPC type
   inference). Routes and middleware import `HonoEnv` with `import type` — a value import
