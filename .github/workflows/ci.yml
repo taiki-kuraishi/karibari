@@ -160,10 +160,9 @@ jobs:
   # with `--cwd` (`--filter` for `vp run`), which is what keeps the deploy bundle and the test
   # bundle identical.
   #
-  # Same narrowing as `mise run test:affected`: `vp run` skips the tests when the package's task
-  # cache still matches, and a package whose `test` task declares TEST_AFFECTED_ARGS runs only
-  # the tests affected since the last green run (cache-vp-tasks carries Vitest's records). Every
-  # event passes the same args, so PR runs reuse the records main pushes save.
+  # `vp run` skips the tests when the package's task cache still matches. On a PR, a package
+  # whose `test` task declares TEST_AFFECTED_ARGS also runs only the tests that reach a file
+  # changed against the base (Vitest `--changed`, git provider).
   test:
     needs: changes
     if: needs.changes.outputs.test == 'true'
@@ -200,19 +199,24 @@ jobs:
             worker: false
     name: test (${{ matrix.name }})
     steps:
+      # `--changed origin/<base>` diffs against the base branch, so the PR needs its history.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: ./.github/actions/setup-mise
         with: { install_args: "bun" }
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/cache-vp-tasks
-        with: { purpose: "test-${{ matrix.name }}", vitest: true }
+        with: { purpose: "test-${{ matrix.name }}" }
       - if: matrix.build
         run: bun run --cwd ${{ matrix.path }} build
       - if: matrix.worker
         run: bun run --cwd ${{ matrix.path }} cf-typegen --check
       - run: bunx vp run --filter "./${{ matrix.path }}" --fail-if-no-match test
         env:
-          TEST_AFFECTED_ARGS: "--cache --since-last-run"
+          # PRs run only the tests whose module graph reaches a file changed against the base;
+          # main pushes run every test the task cache does not skip.
+          TEST_AFFECTED_ARGS: ${{ github.event_name == 'pull_request' && format('--changed origin/{0}', github.base_ref) || '' }}
       - if: matrix.worker
         run: bun run --cwd ${{ matrix.path }} wrangler deploy --dry-run --outdir "$RUNNER_TEMP/${{ matrix.name }}-dist"
 

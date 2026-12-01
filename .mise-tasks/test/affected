@@ -5,7 +5,7 @@
 set -euo pipefail
 
 # Vp skips every package whose task cache still matches. Inside the rest, a package whose `test`
-# task declares TEST_AFFECTED_ARGS in `cache.env` (packages/mcp) runs only the tests whose
+# task declares TEST_AFFECTED_ARGS in `cache.env` (packages/mcp, packages/remote-mcp-app) runs only the tests whose
 # recorded dependencies changed since its last narrowed run; every other package runs all of its
 # tests, because their tests or vitest.config.ts read files (wrangler.jsonc, migrations) that
 # Vitest does not record. Vitest does not record dependency or tool versions either.
