@@ -29,10 +29,12 @@ This repo uses Vite+'s task runner instead of Turborepo. There is no `turbo.json
   by default, so that single setting is what makes the task runner worth having.
 - The cache lives at `node_modules/.vite/task-cache` (covered by the `node_modules/` rule
   in `.gitignore`). `vp cache clean` clears it.
-- A package opts into `mise run test:affected` narrowing by declaring `TEST_AFFECTED_ARGS` in
+- A package opts into narrowing (`mise run test:affected`, and `--changed` against the base
+  in CI PRs) by declaring `TEST_AFFECTED_ARGS` in
   its `run.tasks.test` `cache.env`. Never opt in a package whose tests or `vitest.config.ts`
   read files through fs (migrations, fixtures, `wrangler.jsonc`): Vitest records only the
-  module graph, so a change to that file selects no tests and the run passes empty.
+  module graph, so a change to that file selects no tests and the run passes empty. An opted-in
+  package lists the lockfile, tsconfig, and mise files in `forceRerunTriggers` for the same reason.
 - **knip never goes through `vp run`.** It rewrites its own inputs while scanning, so it
   never caches; `bun run knip` is the only correct invocation. See
   `.claude/rules/mise-tasks.md`.

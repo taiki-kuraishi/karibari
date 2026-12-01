@@ -91,8 +91,8 @@ unconditional: `apps/viewer` (static assets, no Worker script) is built and dry-
   do not hit this, so only knip needs the larger runner.
 - **`cache-vp-tasks` goes only on jobs that call `vp run`** — `lint` and `test`. Not on
   `knip`, which doesn't run through vp at all. Give each job (each matrix entry) its own
-  `purpose`: entries sharing a prefix restore whichever was saved last. `vitest: true` also
-  carries Vitest's `--since-last-run` records and the git tree they were taken from.
+  `purpose`: entries sharing a prefix restore whichever was saved last. The test job
+  checks out with `fetch-depth: 0` so Vitest `--changed origin/<base>` can diff on PRs.
 - The cache action's key must **not** include source or lockfile hashes:
 
   ```yaml
@@ -102,7 +102,7 @@ unconditional: `apps/viewer` (static assets, no Worker script) is built and dry-
 
   vp fingerprints task inputs itself. Hashing sources into the Actions key makes GitHub
   skip restores that would have hit. A per-run primary key means `actions/cache` saves in
-  its post step whenever the job succeeded (never a failed run's Vitest records), and
+  its post step whenever the job succeeded, and
   `restore-keys` picks the newest compatible entry.
   Restore the cache **after** installing dependencies, before the first `vp run`.
 
