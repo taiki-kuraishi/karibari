@@ -26,7 +26,7 @@ describe("list_screens tool", () => {
     vi.unstubAllGlobals();
   });
 
-  it("returns the version's screen metadata with the bearer token", async () => {
+  it("returns the version's screen metadata with the bearer token (verify)", async () => {
     // Arrange
     const screens = [{ id: "s1", name: "Home", width: 1280, height: 720 }];
     const seen: { url: string; authorization: string | null }[] = [];
