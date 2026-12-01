@@ -1,7 +1,8 @@
 # Mise tasks
 
-Task definitions live in `.mise-tasks/` — the directory hierarchy *is* the task name
-(`.mise-tasks/lint/oxlint` → `lint:oxlint`). `mise tasks ls` lists them.
+The `test` task and its subtasks are defined in `.config/mise/tasks/test.toml`.
+Other tasks live in `.mise-tasks/`, where the directory hierarchy determines the
+task name (`.mise-tasks/lint/oxlint` → `lint:oxlint`). `mise tasks ls` lists both.
 
 Current set:
 
@@ -44,7 +45,7 @@ command step in `.github/workflows/`.
 
 | Place | Responsibility |
 | --- | --- |
-| `.mise-tasks/` | **source of truth**; what developers run |
+| mise task definitions | What developers run |
 | `lefthook.yml` | calls the mise task; command names ≡ mise task names |
 | `.github/workflows/` | **raw commands**, not `mise run` |
 

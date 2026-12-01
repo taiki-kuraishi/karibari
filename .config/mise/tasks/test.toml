@@ -1,0 +1,41 @@
+[test]
+description = "Run all tests"
+dir = "{{config_root}}"
+run = ["bunx vp run -r test"]
+
+["test:affected"]
+description = 'Run only the tests affected since the last test:affected run (run `test` after changing package.json, bun.lock, bunfig.toml, tsconfig, or mise.toml)'
+dir = "{{config_root}}"
+run = ['TEST_AFFECTED_ARGS="--cache --since-last-run" bunx vp run -r test']
+
+["test:e2e"]
+description = "E2E tests for the auth client and the viewer SPA (local Playwright browser); pass Playwright arguments after --"
+dir = "{{config_root}}"
+run = ['''
+#!/usr/bin/env bash
+set -euo pipefail
+(cd apps/auth && bunx playwright install chromium)
+bun run --cwd apps/auth test:e2e "$@"
+bun run --cwd apps/viewer test:e2e "$@"
+''']
+
+["test:vrt"]
+description = "Visual regression tests for the auth client (Docker browser server); -- --update-snapshots updates snapshots"
+dir = "{{config_root}}"
+run = [
+  '''
+#!/usr/bin/env bash
+set -euo pipefail
+
+PW_VERSION="1.62.1"
+IMAGE="mcr.microsoft.com/playwright:v${PW_VERSION}-noble"
+NAME="karibari-playwright-server"
+PORT="31042"
+
+docker run -d --rm --name "$NAME" -p "${PORT}:3000" "$IMAGE" npx -y "playwright@${PW_VERSION}" run-server --port 3000 --host 0.0.0.0 --path /playwright-server-ws
+trap 'docker stop "$NAME" >/dev/null 2>&1 || true' EXIT
+
+export PW_TEST_CONNECT_WS_ENDPOINT="ws://127.0.0.1:${PORT}/playwright-server-ws"
+bun run --cwd apps/auth test:vrt "$@"
+''',
+]

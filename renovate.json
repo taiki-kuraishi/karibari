@@ -78,11 +78,11 @@
     },
     {
       "customType": "regex",
-      "description": "Playwright versions that no manager extracts: the VRT server command and browser cache key in CI, and the local test:vrt task. config:recommended ignores every test/ directory, so ignorePaths drops that to reach .mise-tasks/test/vrt",
+      "description": "Playwright versions that no manager extracts: the VRT server command and browser cache key in CI, and the local test:vrt task",
       "managerFilePatterns": [
         "/^\\.github/workflows/ci\\.yml$/",
         "/^\\.github/actions/setup-playwright/action\\.yml$/",
-        "/^\\.mise-tasks/test/vrt$/"
+        "/^\\.config/mise/tasks/test\\.toml$/"
       ],
       "matchStrings": [
         "playwright@(?<currentValue>\\d+\\.\\d+\\.\\d+)",
