@@ -6,7 +6,6 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vitest run",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
