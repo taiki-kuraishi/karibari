@@ -1,4 +1,4 @@
-import { createApiClient } from "@karibari/api/client";
+import { createApiClient } from "@karibari/api-app/client";
 import { z } from "zod";
 
 import type { McpContext } from "../mcp-context";

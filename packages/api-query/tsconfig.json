@@ -2,9 +2,9 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "jsx": "react-jsx",
-    // The api client's app type pulls apps/api sources into this program, so no `rootDir`.
-    // Those sources read `Cloudflare.Env`, which the api worker's generated types declare.
-    "types": ["../../apps/api/worker-configuration.d.ts"]
+    // The api client's app type pulls `@karibari/api-app` sources into this program, so no `rootDir`.
+    // Those sources call fetch and crypto, which the DOM lib declares.
+    "lib": ["ESNext", "DOM"]
   },
   "include": ["src"]
 }

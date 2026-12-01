@@ -1,32 +1,14 @@
-import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
-import path from "node:path";
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vitest/config";
-
-const migrations = await readD1Migrations(
-  path.join(import.meta.dirname, "../../packages/db/src/migrations"),
-);
-const authMigrations = await readD1Migrations(
-  path.join(import.meta.dirname, "../../packages/better-auth/src/migrations"),
-);
 
 // Vitest reads the same wrangler.jsonc used for deploy.
 // There is no separate test config, so the test bundle matches the deploy bundle.
 export default defineConfig({
-  plugins: [
-    cloudflareTest({
-      wrangler: { configPath: "./wrangler.jsonc" },
-      miniflare: {
-        bindings: {
-          TEST_MIGRATIONS: migrations,
-          TEST_AUTH_MIGRATIONS: authMigrations,
-        },
-        d1Databases: ["DB", "AUTH_DB"],
-      },
-    }),
-  ],
+  plugins: [cloudflareTest({ wrangler: { configPath: "./wrangler.jsonc" } })],
   test: {
-    testTimeout: 30_000,
+    // No spec imports the app, so the `/health` spec's first request loads all of it.
+    // That load counts against the test timeout (measured 2026-11-30 on CI: 10-60 s per Worker).
+    testTimeout: 120_000,
     silent: "passed-only",
-    setupFiles: ["./test/apply-migrations.ts"],
   },
 });

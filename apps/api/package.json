@@ -2,9 +2,6 @@
   "name": "@karibari/api",
   "type": "module",
   "main": "./src/entry.ts",
-  "exports": {
-    "./client": "./src/client.ts"
-  },
   "scripts": {
     "cf-typegen": "wrangler types --strict-vars=false",
     "dev": "wrangler dev",
@@ -12,19 +9,10 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@better-auth/oauth-provider": "catalog:",
-    "@hono/valibot-validator": "catalog:",
-    "@karibari/better-auth": "workspace:*",
-    "@karibari/db": "workspace:*",
-    "better-auth": "catalog:",
-    "better-result": "catalog:",
-    "drizzle-orm": "catalog:",
-    "hono": "catalog:",
-    "valibot": "catalog:"
+    "@karibari/api-app": "workspace:*"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "catalog:",
-    "@karibari/db-factory": "workspace:*",
     "vitest": "catalog:",
     "wrangler": "catalog:"
   },

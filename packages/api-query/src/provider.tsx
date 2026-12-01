@@ -1,4 +1,4 @@
-import type { ApiClient } from "@karibari/api/client";
+import type { ApiClient } from "@karibari/api-app/client";
 import type { ReactNode } from "react";
 
 import { ApiContext } from "./context";

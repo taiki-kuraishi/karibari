@@ -12,7 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@karibari/api": "workspace:*",
+    "@karibari/api-app": "workspace:*",
     "@modelcontextprotocol/sdk": "catalog:",
     "zod": "catalog:"
   },
