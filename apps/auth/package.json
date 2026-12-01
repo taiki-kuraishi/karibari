@@ -18,7 +18,6 @@
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
     "better-auth": "catalog:",
-    "hono": "catalog:",
     "lucide-react": "catalog:",
     "nuqs": "catalog:",
     "react": "catalog:",
