@@ -1,12 +1,10 @@
 [test]
-description = "Run all tests"
+description = "Run affected tests where supported, and all tests on the first run or if no history exists. Use --full after changing package.json, bun.lock, bunfig.toml, tsconfig*.json, mise.toml, or mise.lock."
 dir = "{{config_root}}"
-run = ["bunx vp run -r test"]
-
-["test:affected"]
-description = 'Run only the tests affected since the last test:affected run (run `test` after changing package.json, bun.lock, bunfig.toml, tsconfig, or mise.toml)'
-dir = "{{config_root}}"
-run = ['TEST_AFFECTED_ARGS="--cache --since-last-run" bunx vp run -r test']
+usage = 'flag "--full" help="Run all tests without reusing cached task results"'
+run = [
+  'TEST_AFFECTED_ARGS="{% if not usage.full %}--cache --since-last-run{% endif %}" bunx vp run -r {% if usage.full %}--no-cache {% endif %}test',
+]
 
 ["test:e2e"]
 description = "E2E tests for the auth client and the viewer SPA (local Playwright browser); pass Playwright arguments after --"

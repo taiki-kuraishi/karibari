@@ -56,7 +56,7 @@ must list them explicitly in its own `tsconfig.json`.
   asymmetry: `.claude/rules/mise-tasks.md`.
 - Don't carve a function out only to satisfy a lint rule. Write the straight-line version and
   use a reasoned `// oxlint-disable-next-line <rule> -- <why>` instead.
-- All repo-wide checks: `mise run lint` / `mise run test`.
+- All repo-wide checks: `mise run lint` / `mise run test --full`.
 
 ### Comments start with a capital
 

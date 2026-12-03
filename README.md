@@ -11,7 +11,7 @@ load a `mise.toml` it has not seen before.
 mise trust
 mise run install   # mise install, bun install, lefthook install
 mise run lint      # bun.lock drift, oxlint, oxfmt --check, tsc, knip, terraform (*)
-mise run test
+mise run test --full
 ```
 
 (*) The terraform check needs AWS credentials and `mise run terraform:init` first.

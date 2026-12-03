@@ -18,10 +18,8 @@ export default defineConfig({
       test: {
         command: "vitest run $TEST_AFFECTED_ARGS",
         cache: {
-          // `mise run test:affected` (`--cache --since-last-run`) and CI (`--changed`) narrow the
-          // Run here. Vp hands a task only the env vars it declares; without this line every
-          // Test runs. Declare it only where no test or config reads a file through fs: Vitest
-          // Follows the module graph alone, so a changed fixture selects no tests.
+          // Vp hands a task only the env vars it declares. Opt in only where no test or
+          // Config reads files through fs: Vitest's module graph does not track those reads.
           env: ["TEST_AFFECTED_ARGS"],
           // Vitest rewrites its records on every `--since-last-run` run.
           // As vp inputs they would make the next run miss; as outputs a hit would roll them back.
