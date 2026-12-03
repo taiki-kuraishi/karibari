@@ -23,7 +23,7 @@ Format: <gitmoji> <type>(<scope>): <summary>  (scope optional)
 <!-- How was this verified? -->
 
 - [ ] `mise run lint` passes
-- [ ] `mise run test` passes
+- [ ] `mise run test --full` passes
 - [ ] `bun dedupe --check` passes
 - [ ] Manual check (describe)
 

@@ -1,7 +1,8 @@
 # Mise tasks
 
-Task definitions live in `.mise-tasks/` — the directory hierarchy *is* the task name
-(`.mise-tasks/lint/oxlint` → `lint:oxlint`). `mise tasks ls` lists them.
+The `test` task and its subtasks are defined in `.config/mise/tasks/test.toml`.
+Other tasks live in `.mise-tasks/`, where the directory hierarchy determines the
+task name (`.mise-tasks/lint/oxlint` → `lint:oxlint`). `mise tasks ls` lists both.
 
 Current set:
 
@@ -18,8 +19,7 @@ Current set:
 | `lint:terraform` | `terraform fmt -check` → `validate` → `tflint` in `infra/env/prod`; needs `terraform:init` and AWS credentials |
 | `cf-typegen` | `bunx vp run -r cf-typegen` — rewrites `apps/*/worker-configuration.d.ts` |
 | `terraform:init` / `terraform:plan` / `terraform:apply` | Terraform in `infra/env/prod`; see `infra/AGENTS.md` |
-| `test` | `bunx vp run -r test` |
-| `test:affected` | `bunx vp run -r test` with `TEST_AFFECTED_ARGS="--cache --since-last-run"`; which packages narrow, and why, is in `AGENTS.md` |
+| `test` | `bunx vp run -r test` with `TEST_AFFECTED_ARGS="--cache --since-last-run"`; use `mise run test --full` to run every test |
 | `test:vrt` | auth client visual regression (`build` → `playwright test`) |
 | `test:e2e` | auth client and viewer SPA E2E (`build` → `playwright test`; local Chromium, no Docker) |
 
@@ -44,7 +44,7 @@ command step in `.github/workflows/`.
 
 | Place | Responsibility |
 | --- | --- |
-| `.mise-tasks/` | **source of truth**; what developers run |
+| mise task definitions | What developers run |
 | `lefthook.yml` | calls the mise task; command names ≡ mise task names |
 | `.github/workflows/` | **raw commands**, not `mise run` |
 
