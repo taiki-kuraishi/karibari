@@ -36,7 +36,7 @@
       "dependencies": {
         "@better-auth/oauth-provider": "catalog:",
         "@karibari/auth-app": "workspace:*",
-        "@karibari/shadcn": "workspace:*",
+        "@karibari/theme": "workspace:*",
         "@tanstack/react-query": "catalog:",
         "@tanstack/react-router": "catalog:",
         "@ui-sdk/core": "catalog:",

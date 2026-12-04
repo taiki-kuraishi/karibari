@@ -1,5 +1,4 @@
-import { Badge } from "@karibari/shadcn/components/badge";
-import { CardDescription, CardHeader, CardTitle } from "@karibari/shadcn/components/card";
+import { CardDescription, CardHeader, CardTitle } from "@/components/card";
 
 import { useSignInDisplay } from "../hooks/use-sign-in-display";
 
@@ -8,13 +7,13 @@ export function SignInHeader() {
     useSignInDisplay();
 
   return (
-    <CardHeader className="gap-1.5">
+    <CardHeader>
       {isVerified && isOAuthFlow && (
-        <Badge className="mb-1.5" variant="secondary">
+        <span className="mb-1.5 inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent bg-secondary px-2 py-0.5 text-xs font-medium whitespace-nowrap text-secondary-foreground">
           外部アプリからのログイン
-        </Badge>
+        </span>
       )}
-      <CardTitle className="text-xl">
+      <CardTitle>
         {isVerified && isOAuthFlow ? (
           <h1>
             {appName} に<br />
@@ -24,7 +23,7 @@ export function SignInHeader() {
           <h1>ログイン</h1>
         )}
       </CardTitle>
-      <CardDescription className="leading-relaxed">
+      <CardDescription>
         {showExpiredNotice &&
           "このログイン要求の有効期限が切れました。お手数ですが、アプリケーションからもう一度ログインしてください。"}
         {!showExpiredNotice &&

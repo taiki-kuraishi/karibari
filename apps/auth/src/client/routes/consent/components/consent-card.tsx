@@ -1,4 +1,4 @@
-import { Card, CardDescription, CardHeader, CardTitle } from "@karibari/shadcn/components/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/card";
 
 import { useConsentDisplay } from "../hooks/use-consent-display";
 import { ConsentError } from "./consent-error";
@@ -10,12 +10,12 @@ export function ConsentPage() {
 
   return (
     <main className="w-full max-w-130">
-      <Card className="gap-4 shadow-lg [--card-spacing:--spacing(6)]">
-        <CardHeader className="gap-1.5">
-          <CardTitle className="text-xl">
+      <Card>
+        <CardHeader>
+          <CardTitle>
             <h1>アクセスの許可</h1>
           </CardTitle>
-          <CardDescription className="leading-relaxed">
+          <CardDescription>
             以下のアプリケーションが、あなたのアカウントへのアクセスを求めています。
           </CardDescription>
         </CardHeader>
