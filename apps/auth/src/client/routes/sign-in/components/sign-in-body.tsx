@@ -1,9 +1,9 @@
-import { Alert, AlertDescription, AlertTitle } from "@karibari/shadcn/components/alert";
-import { buttonVariants } from "@karibari/shadcn/components/button";
-import { CardContent } from "@karibari/shadcn/components/card";
-import { Spinner } from "@karibari/shadcn/components/spinner";
 import { Button } from "@ui-sdk/react/button";
 import { CircleAlert } from "lucide-react";
+
+import { Alert } from "@/components/alert";
+import { CardContent } from "@/components/card";
+import { Spinner } from "@/components/spinner";
 
 import { useSignInDisplay } from "../hooks/use-sign-in-display";
 import { useSignInPage } from "../hooks/use-sign-in-page";
@@ -22,27 +22,19 @@ export function SignInBody() {
   const { requestError, signIn, signInPending } = useSignInPage();
 
   return (
-    <CardContent className="flex flex-col gap-3">
+    <CardContent>
       {showCancelled && (
-        <Alert variant="destructive">
-          <CircleAlert />
-          <AlertTitle>ログインがキャンセルされました</AlertTitle>
-          <AlertDescription>もう一度お試しください。</AlertDescription>
+        <Alert icon={<CircleAlert />} title="ログインがキャンセルされました">
+          もう一度お試しください。
         </Alert>
       )}
       {requestError !== undefined && (
-        <Alert variant="destructive">
-          <CircleAlert />
-          <AlertTitle>ログインに失敗しました</AlertTitle>
-          <AlertDescription>{requestError}</AlertDescription>
+        <Alert icon={<CircleAlert />} title="ログインに失敗しました">
+          {requestError}
         </Alert>
       )}
       {showSignInButton && (
-        <Button
-          className={buttonVariants({ className: "w-full", size: "lg" })}
-          disabled={signInPending}
-          onClick={signIn}
-        >
+        <Button className="w-full" data-variant="solid" disabled={signInPending} onClick={signIn}>
           {signInPending ? (
             <>
               <Spinner />

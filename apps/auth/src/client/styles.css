@@ -1,1 +1,77 @@
-@import "@karibari/shadcn/globals.css";
+@import "@ui-sdk/core/layer.css";
+@import "tailwindcss";
+@import "@ui-sdk/core/web.css" layer(components);
+/* Static weights: @fontsource ships no variable build for these Japanese families. */
+@import "@fontsource/zen-old-mincho/500.css";
+@import "@fontsource/zen-kaku-gothic-new/400.css";
+@import "@fontsource/zen-kaku-gothic-new/500.css";
+@import "@fontsource/zen-kaku-gothic-new/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+/* karibari's palette (unbleached paper, Sumi ink, kakishibu brown, indigo ring) on ui-sdk's variables. */
+:root {
+  color-scheme: light;
+  --ui-background: oklch(0.988 0.004 90);
+  --ui-foreground: oklch(0.265 0.014 58);
+  --ui-muted: oklch(0.935 0.013 80);
+  --ui-muted-foreground: oklch(0.512 0.019 60);
+  --ui-border: oklch(0.845 0.015 76);
+  --ui-input: oklch(0.72 0.022 70);
+  --ui-primary: oklch(0.45 0.105 50);
+  --ui-primary-foreground: oklch(0.975 0.01 85);
+  --ui-destructive: oklch(0.505 0.185 27);
+  --ui-ring: oklch(0.47 0.09 255 / 50%);
+  --ui-shadow: 0 6px 12px -6px oklch(0.26 0.04 50 / 18%), 0 2px 4px -3px oklch(0.26 0.04 50 / 10%);
+  --ui-radius: 0.25rem;
+  --ui-font-size: 0.875rem;
+  --ui-font-sans:
+    "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --ui-font-mono: "IBM Plex Mono", "Zen Kaku Gothic New", ui-monospace, monospace;
+  --karibari-paper: oklch(0.9705 0.0085 85);
+  --karibari-font-heading:
+    "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-border: var(--ui-border);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-destructive: var(--ui-destructive);
+  --font-sans: var(--ui-font-sans);
+  --font-mono: var(--ui-font-mono);
+  --font-heading: var(--karibari-font-heading);
+}
+
+@layer base {
+  * {
+    border-color: var(--ui-border);
+  }
+  body {
+    background-color: var(--karibari-paper);
+    /* Gradients, not an image file, so the paper texture ships with no extra request. */
+    background-image:
+      linear-gradient(to right, oklch(0.62 0.03 62 / 5.5%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.62 0.03 62 / 5.5%) 1px, transparent 1px),
+      repeating-linear-gradient(102deg, oklch(0.7 0.02 70 / 4.5%) 0 1px, transparent 1px 9px),
+      repeating-linear-gradient(168deg, oklch(0.7 0.02 70 / 3.5%) 0 1px, transparent 1px 13px);
+    background-attachment: fixed;
+    background-size:
+      32px 32px,
+      32px 32px,
+      auto,
+      auto;
+    color: var(--ui-foreground);
+    font-family: var(--ui-font-sans);
+    /* Proportional kana spacing; Japanese text set full-width looks loose at UI sizes. */
+    font-feature-settings: "palt" 1;
+  }
+  h1,
+  h2 {
+    font-family: var(--karibari-font-heading);
+    letter-spacing: 0.02em;
+  }
+}
