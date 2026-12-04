@@ -155,6 +155,7 @@ that directory down. Keep this table 1:1 with the `AGENTS.md` files that exist.
 | Touching | Read first |
 | --- | --- |
 | `.github/**` | `.github/AGENTS.md` |
+| `apps/auth/**` | `apps/auth/AGENTS.md` |
 | `infra/**` | `infra/AGENTS.md` |
 | `packages/api-query/**` | `packages/api-query/AGENTS.md` |
 | `packages/auth-query/**` | `packages/auth-query/AGENTS.md` |
