@@ -19,3 +19,7 @@ mise run test --full
 CI runs the same gate; see `.github/AGENTS.md`.
 
 `infra/` holds the Terraform for the Cloudflare and AWS resources; see `infra/AGENTS.md`.
+
+## License
+
+[AGPL-3.0-or-later](LICENSE)
