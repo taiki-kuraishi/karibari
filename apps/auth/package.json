@@ -17,6 +17,8 @@
     "@karibari/shadcn": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/react": "catalog:",
     "better-auth": "catalog:",
     "lucide-react": "catalog:",
     "nuqs": "catalog:",
