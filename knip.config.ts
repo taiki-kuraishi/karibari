@@ -9,7 +9,8 @@ export default {
   // Every workspace added to `workspaces.packages` needs a matching entry here.
   // See .claude/rules/workspace-packages.md.
   workspaces: {
-    ".": {},
+    // `scripts/*.ts` run from mise tasks, which knip does not read.
+    ".": { entry: ["scripts/*.ts"] },
     // Knip only special-cases the `node:` protocol, so a Worker importing
     // `cloudflare:workers` reads as a dependency literally named `cloudflare`.
     // `test/env.types.ts` is read by `tsc` alone, and nothing imports it.

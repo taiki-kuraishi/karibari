@@ -99,6 +99,7 @@ jobs:
             knip:
               - "apps/**"
               - "packages/**"
+              - "scripts/**"
               - "knip.config.ts"
               - "package.json"
               - "bun.lock"
