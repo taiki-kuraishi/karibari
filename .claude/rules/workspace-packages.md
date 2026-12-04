@@ -19,10 +19,13 @@ Rules for adding, removing, or renaming a **Bun workspace package** (any `apps/*
   RPC client). `apps/viewer` is the deliberate exception to `main`: it declares static
   `assets` and no script, because the SPA is the whole deployment, and it reaches the api
   Worker cross-origin.
-- `packages/shadcn` owns the shadcn/ui components and the theme stylesheet
-  (`@karibari/shadcn/globals.css`). Every app keeps its own `components.json`: its `ui` and
-  `utils` aliases point at the package, and its `tailwind.css` points at the package
-  stylesheet, which is what makes `shadcn add` run from the app install into the package.
+- `packages/theme` owns the theme stylesheet (`@karibari/theme/globals.css`): Tailwind, the
+  fonts, the `@theme` tokens and the `@layer base` rules. It is CSS only.
+- `packages/shadcn` owns the shadcn/ui components. Its stylesheet
+  (`@karibari/shadcn/globals.css`) imports the theme and registers the components. Every app
+  that uses them (`apps/viewer`) keeps its own `components.json`: its `ui` and `utils` aliases
+  point at the package, and its `tailwind.css` points at the theme stylesheet, where the CSS
+  variables live, which is what makes `shadcn add` run from the app install into the package.
   The package's own `components.json` uses `@karibari/shadcn/...` aliases and its stylesheet
   registers its classes with `@source`, because Tailwind scans from the app's root and skips
   `node_modules`.

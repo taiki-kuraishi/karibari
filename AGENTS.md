@@ -58,8 +58,9 @@ Worker's app is one of them, `packages/<name>-app` (`@karibari/<name>-app`); the
 `./client`, the typed Hono RPC client its consumers build on. `apps/viewer`
 deploys static assets only: its `wrangler.jsonc` has no `main`, so wrangler uploads the
 Vite build and the client-side router owns every path. Its SPA calls the api Worker
-cross-origin. `packages/shadcn` holds the shadcn/ui components and the theme stylesheet, so
-`shadcn add` run from an app writes into the package. Shared dependency versions live in
+cross-origin. `packages/theme` holds the theme stylesheet (tokens, fonts, Tailwind setup) every app
+imports. `packages/shadcn` holds the shadcn/ui components, so `shadcn add` run from an app
+writes into the package; `apps/auth` uses no shadcn components. Shared dependency versions live in
 `workspaces.catalog` and are referenced as `"catalog:"`. `infra/` holds the Terraform for
 the Cloudflare and AWS resources the Workers use; it is not a workspace.
 
