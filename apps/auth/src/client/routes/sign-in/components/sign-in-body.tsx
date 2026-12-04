@@ -1,7 +1,8 @@
 import { Alert, AlertDescription, AlertTitle } from "@karibari/shadcn/components/alert";
-import { Button } from "@karibari/shadcn/components/button";
+import { buttonVariants } from "@karibari/shadcn/components/button";
 import { CardContent } from "@karibari/shadcn/components/card";
 import { Spinner } from "@karibari/shadcn/components/spinner";
+import { Button } from "@ui-sdk/react/button";
 import { CircleAlert } from "lucide-react";
 
 import { useSignInDisplay } from "../hooks/use-sign-in-display";
@@ -37,7 +38,11 @@ export function SignInBody() {
         </Alert>
       )}
       {showSignInButton && (
-        <Button className="w-full" disabled={signInPending} onClick={signIn} size="lg">
+        <Button
+          className={buttonVariants({ className: "w-full", size: "lg" })}
+          disabled={signInPending}
+          onClick={signIn}
+        >
           {signInPending ? (
             <>
               <Spinner />
