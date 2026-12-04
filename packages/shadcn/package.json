@@ -13,9 +13,7 @@
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
-    "@fontsource/ibm-plex-mono": "catalog:",
-    "@fontsource/zen-kaku-gothic-new": "catalog:",
-    "@fontsource/zen-old-mincho": "catalog:",
+    "@karibari/theme": "workspace:*",
     "@shadcn/react": "catalog:",
     "class-variance-authority": "catalog:",
     "cmdk": "catalog:",
@@ -25,13 +23,10 @@
     "lucide-react": "catalog:",
     "react-day-picker": "catalog:",
     "react-resizable-panels": "catalog:",
-    "recharts": "catalog:",
-    "shadcn": "catalog:",
-    "tw-animate-css": "catalog:"
+    "recharts": "catalog:"
   },
   "devDependencies": {
-    "@types/react": "catalog:",
-    "tailwindcss": "catalog:"
+    "@types/react": "catalog:"
   },
   "peerDependencies": {
     "react": "catalog:",

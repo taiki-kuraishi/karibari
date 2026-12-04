@@ -36,6 +36,7 @@ export default {
     // The `exports` patterns in this package's package.json make every component an entry.
     // Knip therefore reports neither unused files nor unused exports for the library surface.
     "packages/shadcn": {},
+    "packages/theme": {},
     // `src/auth.ts` is a real program entry: the better-auth CLI loads it by path
     // (`generate:schema --config='./src/auth.ts'`), so knip must treat its exports as used.
     // `src/index.ts` is inferred from this package's `exports` field.

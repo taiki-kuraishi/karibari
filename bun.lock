@@ -260,9 +260,7 @@
       "name": "@karibari/shadcn",
       "dependencies": {
         "@base-ui/react": "catalog:",
-        "@fontsource/ibm-plex-mono": "catalog:",
-        "@fontsource/zen-kaku-gothic-new": "catalog:",
-        "@fontsource/zen-old-mincho": "catalog:",
+        "@karibari/theme": "workspace:*",
         "@shadcn/react": "catalog:",
         "class-variance-authority": "catalog:",
         "cmdk": "catalog:",
@@ -273,16 +271,26 @@
         "react-day-picker": "catalog:",
         "react-resizable-panels": "catalog:",
         "recharts": "catalog:",
-        "shadcn": "catalog:",
-        "tw-animate-css": "catalog:",
       },
       "devDependencies": {
         "@types/react": "catalog:",
-        "tailwindcss": "catalog:",
       },
       "peerDependencies": {
         "react": "catalog:",
         "typescript": "catalog:",
+      },
+    },
+    "packages/theme": {
+      "name": "@karibari/theme",
+      "dependencies": {
+        "@fontsource/ibm-plex-mono": "catalog:",
+        "@fontsource/zen-kaku-gothic-new": "catalog:",
+        "@fontsource/zen-old-mincho": "catalog:",
+        "shadcn": "catalog:",
+        "tw-animate-css": "catalog:",
+      },
+      "devDependencies": {
+        "tailwindcss": "catalog:",
       },
     },
   },
@@ -635,6 +643,8 @@
     "@karibari/remote-mcp-app": ["@karibari/remote-mcp-app@workspace:packages/remote-mcp-app"],
 
     "@karibari/shadcn": ["@karibari/shadcn@workspace:packages/shadcn"],
+
+    "@karibari/theme": ["@karibari/theme@workspace:packages/theme"],
 
     "@karibari/viewer": ["@karibari/viewer@workspace:apps/viewer"],
 
