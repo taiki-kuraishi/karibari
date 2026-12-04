@@ -1,9 +1,10 @@
 import { Alert, AlertDescription, AlertTitle } from "@karibari/shadcn/components/alert";
-import { Avatar, AvatarFallback, AvatarImage } from "@karibari/shadcn/components/avatar";
-import { Button } from "@karibari/shadcn/components/button";
+import { buttonVariants } from "@karibari/shadcn/components/button";
 import { CardContent, CardFooter } from "@karibari/shadcn/components/card";
-import { Separator } from "@karibari/shadcn/components/separator";
 import { Spinner } from "@karibari/shadcn/components/spinner";
+import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar";
+import { Button } from "@ui-sdk/react/button";
+import { Separator } from "@ui-sdk/react/separator";
 import { Check, TriangleAlert } from "lucide-react";
 
 import { SCOPE_DESCRIPTIONS } from "../constant";
@@ -70,14 +71,20 @@ export function ConsentVerified() {
             ))}
           </ul>
         </section>
-        <Separator />
+        <Separator className="h-px w-full shrink-0 bg-border" />
         {user !== undefined && (
           <div className="flex items-center gap-2.5">
-            <Avatar>
+            <Avatar className="relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten">
               {user.image !== undefined && user.image !== null && (
-                <AvatarImage alt="" src={user.image} />
+                <AvatarImage
+                  alt=""
+                  className="aspect-square size-full rounded-full object-cover"
+                  src={user.image}
+                />
               )}
-              <AvatarFallback>{user.name?.slice(0, 2) ?? user.email.slice(0, 2)}</AvatarFallback>
+              <AvatarFallback className="flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground">
+                {user.name?.slice(0, 2) ?? user.email.slice(0, 2)}
+              </AvatarFallback>
             </Avatar>
             <div className="flex min-w-0 flex-col gap-0.5">
               {user.name !== undefined && user.name !== null && (
@@ -85,7 +92,11 @@ export function ConsentVerified() {
               )}
               <span className="flex flex-wrap items-baseline gap-x-2">
                 <span className="text-muted-foreground text-xs break-all">{user.email}</span>
-                <Button disabled={isPending} onClick={switchAccount} variant="link">
+                <Button
+                  className={buttonVariants({ variant: "link" })}
+                  disabled={isPending}
+                  onClick={switchAccount}
+                >
                   別のアカウントでログイン
                 </Button>
               </span>
@@ -102,10 +113,18 @@ export function ConsentVerified() {
           </p>
         )}
         <div className="ml-auto flex gap-2">
-          <Button disabled={isPending} onClick={() => consent(false)} size="lg" variant="outline">
+          <Button
+            className={buttonVariants({ size: "lg", variant: "outline" })}
+            disabled={isPending}
+            onClick={() => consent(false)}
+          >
             許可しない
           </Button>
-          <Button disabled={isPending} onClick={() => consent(true)} size="lg">
+          <Button
+            className={buttonVariants({ size: "lg" })}
+            disabled={isPending}
+            onClick={() => consent(true)}
+          >
             {consentPending ? (
               <>
                 <Spinner />

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Badge } from "@karibari/shadcn/components/badge";
-import { Button } from "@karibari/shadcn/components/button";
+import { buttonVariants } from "@karibari/shadcn/components/button";
 import {
   Card,
   CardContent,
@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from "@karibari/shadcn/components/card";
 import { Link } from "@tanstack/react-router";
+import { Button } from "@ui-sdk/react/button";
 
 // The card the error and 404 screens share: a state mark, the message, its code, and a way back.
 export function StatusCard({
@@ -44,7 +45,10 @@ export function StatusCard({
           {hint !== undefined && (
             <p className="text-muted-foreground text-xs leading-relaxed">{hint}</p>
           )}
-          <Button className="w-full" nativeButton={false} render={<Link to="/sign-in" />} size="lg">
+          <Button
+            className={buttonVariants({ className: "w-full", size: "lg" })}
+            render={<Link to="/sign-in" />}
+          >
             ログイン画面へ
           </Button>
         </CardContent>
