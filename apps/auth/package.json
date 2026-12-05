@@ -13,8 +13,10 @@
   },
   "dependencies": {
     "@better-auth/oauth-provider": "catalog:",
+    "@fontsource/ibm-plex-mono": "catalog:",
+    "@fontsource/zen-kaku-gothic-new": "catalog:",
+    "@fontsource/zen-old-mincho": "catalog:",
     "@karibari/auth-app": "workspace:*",
-    "@karibari/shadcn": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@ui-sdk/core": "catalog:",
@@ -34,6 +36,7 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "tailwindcss": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:",
     "wrangler": "catalog:"

@@ -23,9 +23,7 @@ export default {
     // `testDir` or `globalSetup`, so those inputs are listed by hand below.
     // Update `entry` whenever either config changes them.
     "apps/auth": {
-      // `@ui-sdk/*` is installed ahead of the client components that will import it.
-      // Drop both entries once one of them does.
-      ignoreDependencies: ["cloudflare", "@ui-sdk/core", "@ui-sdk/react"],
+      ignoreDependencies: ["cloudflare"],
       entry: [
         "test/e2e/global-setup.ts",
         "test/e2e/**/*.spec.ts",
