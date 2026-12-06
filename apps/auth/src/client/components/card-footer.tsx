@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+// The bordered bottom strip of a Card, for its actions.
 export function CardFooter({ children }: { children: ReactNode }) {
   return (
     <div
