@@ -1,5 +1,7 @@
 import { Badge } from "@/components/badge";
-import { CardDescription, CardHeader, CardTitle } from "@/components/card";
+import { CardDescription } from "@/components/card-description";
+import { CardHeader } from "@/components/card-header";
+import { CardTitle } from "@/components/card-title";
 
 import { useSignInDisplay } from "../hooks/use-sign-in-display";
 

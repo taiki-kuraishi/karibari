@@ -4,7 +4,8 @@ import { Separator } from "@ui-sdk/react/separator";
 import { Check, TriangleAlert } from "lucide-react";
 
 import { Alert } from "@/components/alert";
-import { CardContent, CardFooter } from "@/components/card";
+import { CardContent } from "@/components/card-content";
+import { CardFooter } from "@/components/card-footer";
 import { Spinner } from "@/components/spinner";
 
 import { SCOPE_DESCRIPTIONS } from "../constant";

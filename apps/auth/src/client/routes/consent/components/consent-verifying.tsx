@@ -1,4 +1,4 @@
-import { CardContent } from "@/components/card";
+import { CardContent } from "@/components/card-content";
 import { Spinner } from "@/components/spinner";
 
 export function ConsentVerifying() {
