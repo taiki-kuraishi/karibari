@@ -2,7 +2,7 @@ import { Button } from "@ui-sdk/react/button";
 import { CircleAlert } from "lucide-react";
 
 import { Alert } from "@/components/alert";
-import { CardContent } from "@/components/card";
+import { CardContent } from "@/components/card-content";
 import { Spinner } from "@/components/spinner";
 
 import { useSignInDisplay } from "../hooks/use-sign-in-display";

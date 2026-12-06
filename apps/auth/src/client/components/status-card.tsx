@@ -4,7 +4,11 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@ui-sdk/react/button";
 
 import { Badge } from "@/components/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/card";
+import { Card } from "@/components/card";
+import { CardContent } from "@/components/card-content";
+import { CardDescription } from "@/components/card-description";
+import { CardHeader } from "@/components/card-header";
+import { CardTitle } from "@/components/card-title";
 
 // The card the error and 404 screens share: a state mark, the message, its code, and a way back.
 export function StatusCard({

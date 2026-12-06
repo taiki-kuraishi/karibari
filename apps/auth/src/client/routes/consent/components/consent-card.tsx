@@ -1,4 +1,7 @@
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/card";
+import { Card } from "@/components/card";
+import { CardDescription } from "@/components/card-description";
+import { CardHeader } from "@/components/card-header";
+import { CardTitle } from "@/components/card-title";
 
 import { useConsentDisplay } from "../hooks/use-consent-display";
 import { ConsentError } from "./consent-error";
