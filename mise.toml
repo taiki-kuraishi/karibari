@@ -5,7 +5,7 @@ lefthook = "2.1.10"
 # shims, so without node `mise run lint` dies with "env: node: No such file or directory".
 # CI's install_args stays "bun" — the hosted runner already ships node.
 node = "24"
-aws = "2.37.12"
+aws = "2.43.3"
 terraform = "1.16.0"
 tflint = "0.64.0"
 "aqua:jdx/fnox" = "1.51.0"
