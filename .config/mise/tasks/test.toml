@@ -9,13 +9,15 @@ run = [
 ["test:e2e"]
 description = "E2E tests for the auth client and the viewer SPA (local Playwright browser); pass Playwright arguments after --"
 dir = "{{config_root}}"
-run = ['''
+run = [
+  '''
 #!/usr/bin/env bash
 set -euo pipefail
 (cd apps/auth && bunx playwright install chromium)
 bun run --cwd apps/auth test:e2e "$@"
 bun run --cwd apps/viewer test:e2e "$@"
-''']
+''',
+]
 
 ["test:vrt"]
 description = "Visual regression tests for the auth client (Docker browser server); -- --update-snapshots updates snapshots"
