@@ -78,7 +78,7 @@
     "knip": "6.53.0",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
-    "oxlint-tsgolint": "7.0.2001",
+    "oxlint-tsgolint": "7.0.2009",
     "typescript": "catalog:",
     "vite-plus": "1.8.0"
   },
