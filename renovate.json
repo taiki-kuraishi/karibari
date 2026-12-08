@@ -62,6 +62,26 @@
         "executionMode": "branch",
         "installTools": { "bun": {}, "node": {} }
       }
+    },
+    {
+      "description": "HCSEC-2026-64: HashiCorp's CI was compromised, and HashiCorp advises avoiding automatic updates until its investigation and signing-key rotation are done. Hold hashicorp/* provider updates for a human and 14 days. Revert once HashiCorp announces the rotation is complete",
+      "matchDatasources": ["terraform-provider"],
+      "matchPackageNames": ["hashicorp/**"],
+      "automerge": false,
+      "minimumReleaseAge": "14 days"
+    },
+    {
+      "description": "HCSEC-2026-64: hold Terraform CLI updates (mise.toml and required_version) for a human and 14 days. Revert once HashiCorp announces the signing-key rotation is complete",
+      "matchPackageNames": ["hashicorp/terraform"],
+      "automerge": false,
+      "minimumReleaseAge": "14 days"
+    },
+    {
+      "description": "HCSEC-2026-64: hold lockFileMaintenance of .terraform.lock.hcl, which pins the provider hashes, for a human and 14 days. Revert once HashiCorp announces the signing-key rotation is complete",
+      "matchManagers": ["terraform"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "automerge": false,
+      "minimumReleaseAge": "14 days"
     }
   ],
   "customManagers": [
