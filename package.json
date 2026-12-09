@@ -60,7 +60,7 @@
       "valibot": "1.4.2",
       "vite": "8.3.3",
       "vitest": "5.1.1",
-      "wrangler": "4.127.1",
+      "wrangler": "4.172.1",
       "zod": "4.6.6",
       "zustand": "5.0.16"
     }
