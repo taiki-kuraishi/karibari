@@ -1,8 +1,6 @@
-# Values are written with `fnox set`, never passed to terraform, so they stay out of state:
-# terraform creates each parameter with a placeholder and ignores the value from then on.
+# Values are written with `fnox set`, never passed to terraform, so they stay out of state.
 # Standard-tier SecureString parameters under the AWS managed key (alias/aws/ssm) cost nothing,
 # unlike Secrets Manager's per-secret charge.
-# The personal account is shared with other repos, hence the URA_KARIBARI_ prefix.
 resource "aws_ssm_parameter" "cloudflare_api_token" {
   name  = "URA_KARIBARI_CLOUDFLARE_API_TOKEN"
   type  = "SecureString"
