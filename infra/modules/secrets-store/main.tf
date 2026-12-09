@@ -1,5 +1,5 @@
 # Read by the karibari-auth Worker through the BETTER_AUTH_SECRET binding.
-# The value lives in Secrets Manager (URA_KARIBARI_BETTER_AUTH_SECRET); fnox exec passes it.
+# The value lives in Parameter Store (URA_KARIBARI_BETTER_AUTH_SECRET); fnox exec passes it.
 resource "cloudflare_secrets_store_secret" "karibari_auth_secret" {
   account_id = var.account_id
   store_id   = var.store_id
@@ -9,7 +9,7 @@ resource "cloudflare_secrets_store_secret" "karibari_auth_secret" {
 }
 
 # Read by the karibari-auth Worker through the GITHUB_CLIENT_ID binding.
-# The value lives in Secrets Manager (URA_KARIBARI_GITHUB_CLIENT_ID); fnox exec passes it.
+# The value lives in Parameter Store (URA_KARIBARI_GITHUB_CLIENT_ID); fnox exec passes it.
 resource "cloudflare_secrets_store_secret" "karibari_github_client_id" {
   account_id = var.account_id
   store_id   = var.store_id
@@ -19,7 +19,7 @@ resource "cloudflare_secrets_store_secret" "karibari_github_client_id" {
 }
 
 # Read by the karibari-auth Worker through the GITHUB_CLIENT_SECRET binding.
-# The value lives in Secrets Manager (URA_KARIBARI_GITHUB_CLIENT_SECRET); fnox exec passes it.
+# The value lives in Parameter Store (URA_KARIBARI_GITHUB_CLIENT_SECRET); fnox exec passes it.
 resource "cloudflare_secrets_store_secret" "karibari_github_client_secret" {
   account_id = var.account_id
   store_id   = var.store_id
@@ -30,7 +30,7 @@ resource "cloudflare_secrets_store_secret" "karibari_github_client_secret" {
 
 # The confidential client's client_secret the karibari-remote-mcp Worker uses for token
 # exchange (RFC 8693) with auth.
-# The value lives in Secrets Manager (URA_KARIBARI_REMOTE_MCP_CLIENT_SECRET); fnox exec passes it.
+# The value lives in Parameter Store (URA_KARIBARI_REMOTE_MCP_CLIENT_SECRET); fnox exec passes it.
 resource "cloudflare_secrets_store_secret" "karibari_remote_mcp_client_secret" {
   account_id = var.account_id
   store_id   = var.store_id

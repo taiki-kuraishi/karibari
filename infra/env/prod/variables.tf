@@ -25,7 +25,7 @@ variable "cloudflare_secrets_store_id" {
   default     = "9a2d7bd458234f29b84bff50f66669d0"
 }
 
-# The value lives in the personal account's Secrets Manager (URA_KARIBARI_BETTER_AUTH_SECRET);
+# The value lives in the personal account's Parameter Store (URA_KARIBARI_BETTER_AUTH_SECRET);
 # fnox exec passes it as TF_VAR_karibari_auth_better_auth_secret. No default, so a missing
 # value fails plan with "No value for required variable".
 variable "karibari_auth_better_auth_secret" {
@@ -34,7 +34,7 @@ variable "karibari_auth_better_auth_secret" {
   sensitive   = true
 }
 
-# The value lives in Secrets Manager (URA_KARIBARI_GITHUB_CLIENT_ID); fnox exec passes it
+# The value lives in Parameter Store (URA_KARIBARI_GITHUB_CLIENT_ID); fnox exec passes it
 # as TF_VAR_karibari_auth_github_client_id. No default.
 variable "karibari_auth_github_client_id" {
   description = "GitHub OAuth client ID read by the karibari-auth Worker via the GITHUB_CLIENT_ID binding"
@@ -42,7 +42,7 @@ variable "karibari_auth_github_client_id" {
   sensitive   = true
 }
 
-# The value lives in Secrets Manager (URA_KARIBARI_GITHUB_CLIENT_SECRET); fnox exec passes it
+# The value lives in Parameter Store (URA_KARIBARI_GITHUB_CLIENT_SECRET); fnox exec passes it
 # as TF_VAR_karibari_auth_github_client_secret. No default.
 variable "karibari_auth_github_client_secret" {
   description = "GitHub OAuth client secret read by the karibari-auth Worker via the GITHUB_CLIENT_SECRET binding"
@@ -50,7 +50,7 @@ variable "karibari_auth_github_client_secret" {
   sensitive   = true
 }
 
-# The value lives in Secrets Manager (URA_KARIBARI_REMOTE_MCP_CLIENT_SECRET); fnox exec passes
+# The value lives in Parameter Store (URA_KARIBARI_REMOTE_MCP_CLIENT_SECRET); fnox exec passes
 # it as TF_VAR_karibari_remote_mcp_client_secret. No default.
 variable "karibari_remote_mcp_client_secret" {
   description = "Confidential client secret read by the karibari-remote-mcp Worker for token exchange (RFC 8693) with karibari-auth"

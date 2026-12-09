@@ -19,16 +19,13 @@ resource "aws_iam_role_policy_attachment" "terraform_plan_read_only" {
   policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
 }
 
-# fnox exec reads through BatchGetSecretValue, which cannot be scoped to secret ARNs.
+# fnox exec reads through GetParameters. Decrypting with the AWS managed key alias/aws/ssm
+# needs no kms:Decrypt grant: its key policy already allows principals in the account calling
+# through SSM.
 data "aws_iam_policy_document" "terraform_plan_secrets_read" {
   statement {
-    actions   = ["secretsmanager:GetSecretValue"]
-    resources = var.secret_arns
-  }
-
-  statement {
-    actions   = ["secretsmanager:BatchGetSecretValue"]
-    resources = ["*"]
+    actions   = ["ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath"]
+    resources = var.parameter_arns
   }
 }
 
