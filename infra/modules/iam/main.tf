@@ -27,6 +27,14 @@ data "aws_iam_policy_document" "terraform_plan_secrets_read" {
     actions   = ["ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath"]
     resources = var.parameter_arns
   }
+
+  # ReadOnlyAccess allows reading every parameter value in this shared account, and this role is
+  # reachable from pull_request CI, so it is limited to karibari's own parameters.
+  statement {
+    effect        = "Deny"
+    actions       = ["ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath"]
+    not_resources = var.parameter_arns
+  }
 }
 
 resource "aws_iam_role_policy" "terraform_plan_secrets_read" {
