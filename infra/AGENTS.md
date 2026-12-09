@@ -21,7 +21,7 @@ from the archived `taiki-kuraishi/ura-karibari` repository; resource names keep 
 - Commit `.terraform.lock.hcl`.
 - Prefix Cloudflare resource names with `karibari-`.
 - The personal AWS account is shared with other repositories, so names mark ownership:
-  Secrets Manager secrets use the `URA_KARIBARI_` prefix.
+  Parameter Store parameters use the `URA_KARIBARI_` prefix.
 
 ## Commands
 
@@ -42,8 +42,8 @@ mise run lint:terraform   # fmt -check, validate, tflint
 - CI borrows `terraform-plan-ura-karibari` through GitHub OIDC; its trust policy lives in the
   taiki-kuraishi/personal repo and must list this repo's `pull_request` and `refs/heads/main`
   subjects. CI reads state through the read-only role in `env/prod/ci.s3.tfbackend`.
-- Secrets live in the personal account's Secrets Manager; `fnox exec` passes them as env.
-  Never write them to disk or commit them. Change one with
+- Secrets live in the personal account's Parameter Store (SecureString); `fnox exec` passes
+  them as env. Never write them to disk or commit them. Change one with
   `mise exec -- fnox set <KEY> --provider aws` (`<KEY>` is a key under `[secrets]` in
   `fnox.toml`; the value is read from a hidden prompt).
 - Prefix direct commands that bypass mise tasks with `mise exec --`.

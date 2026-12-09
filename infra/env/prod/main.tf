@@ -29,10 +29,14 @@ module "karibari_secrets_manager" {
   source = "../../modules/secrets-manager"
 }
 
+module "karibari_parameter_store" {
+  source = "../../modules/parameter-store"
+}
+
 module "karibari_iam" {
   source = "../../modules/iam"
 
   terraform_plan_role_name           = var.terraform_plan_role_name
   management_terraform_plan_role_arn = var.management_terraform_plan_role_arn
-  secret_arns                        = module.karibari_secrets_manager.secret_arns
+  parameter_arns                     = module.karibari_parameter_store.parameter_arns
 }

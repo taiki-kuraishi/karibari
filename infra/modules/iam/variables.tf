@@ -8,7 +8,7 @@ variable "management_terraform_plan_role_arn" {
   type        = string
 }
 
-variable "secret_arns" {
-  description = "ARNs of the Secrets Manager secrets that the plan role reads"
+variable "parameter_arns" {
+  description = "ARNs of the Parameter Store parameters that the plan role reads"
   type        = list(string)
 }

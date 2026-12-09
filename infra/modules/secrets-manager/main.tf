@@ -1,4 +1,5 @@
-# Values are written with `fnox set`, never passed to terraform, so they stay out of state.
+# Superseded by the parameter-store module and no longer read. Kept until every repository
+# sharing the personal account has moved off Secrets Manager, then deleted.
 # The personal account is shared with other repos, hence the URA_KARIBARI_ prefix.
 resource "aws_secretsmanager_secret" "cloudflare_api_token" {
   name = "URA_KARIBARI_CLOUDFLARE_API_TOKEN"
