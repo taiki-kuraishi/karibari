@@ -25,10 +25,6 @@ module "karibari_secrets_store" {
   karibari_remote_mcp_client_secret  = var.karibari_remote_mcp_client_secret
 }
 
-module "karibari_secrets_manager" {
-  source = "../../modules/secrets-manager"
-}
-
 module "karibari_parameter_store" {
   source = "../../modules/parameter-store"
 }
