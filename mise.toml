@@ -8,7 +8,7 @@ node = "24"
 aws = "2.43.3"
 terraform = "1.16.0"
 tflint = "0.64.0"
-"aqua:jdx/fnox" = "1.51.0"
+"aqua:jdx/fnox" = "1.52.0"
 
 [settings]
 npm.bun = true
