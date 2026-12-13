@@ -6,7 +6,7 @@ lefthook = "2.3.1"
 # CI's install_args stays "bun" — the hosted runner already ships node.
 node = "24"
 aws = "2.43.3"
-terraform = "1.16.0"
+terraform = "1.17.2"
 tflint = "0.64.0"
 "aqua:jdx/fnox" = "1.52.0"
 
