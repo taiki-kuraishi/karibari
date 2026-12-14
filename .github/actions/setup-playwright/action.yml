@@ -20,7 +20,7 @@ runs:
       id: browser-cache
       with:
         path: ~/.cache/ms-playwright
-        key: playwright-browser-${{ runner.os }}-1.62.1
+        key: playwright-browser-${{ runner.os }}-1.66.0
     # The OS packages --with-deps installs are not in the cached directory, so a hit still
     # has to install them. Exact-key-only cache (no restore-keys) makes cache-hit reliable
     # as the branch condition.
