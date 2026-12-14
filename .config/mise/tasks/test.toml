@@ -27,7 +27,7 @@ run = [
 #!/usr/bin/env bash
 set -euo pipefail
 
-PW_VERSION="1.62.1"
+PW_VERSION="1.66.0"
 IMAGE="mcr.microsoft.com/playwright:v${PW_VERSION}-noble"
 NAME="karibari-playwright-server"
 PORT="31042"
