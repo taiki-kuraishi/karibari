@@ -34,7 +34,7 @@
       "@ui-sdk/core": "0.1.0-beta.24",
       "@ui-sdk/react": "0.1.0-beta.24",
       "@vitejs/plugin-react": "6.3.0",
-      "better-auth": "1.7.7",
+      "better-auth": "1.7.16",
       "better-result": "3.0.1",
       "class-variance-authority": "0.7.1",
       "cmdk": "1.1.1",
