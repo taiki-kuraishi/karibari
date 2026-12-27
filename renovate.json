@@ -9,7 +9,7 @@
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": { "enabled": true },
   "lockFileMaintenance": { "enabled": true, "automerge": true },
-  "constraints": { "bun": "1.4.0" },
+  "constraints": { "bun": "1.5.0" },
   "ignorePaths": ["**/node_modules/**"],
   "packageRules": [
     {

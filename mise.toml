@@ -1,5 +1,5 @@
 [tools]
-bun = "1.4.0"
+bun = "1.5.0"
 lefthook = "2.3.1"
 # Not optional: node_modules/.bin/{vp,oxfmt,oxlint,knip,tsc} are `#!/usr/bin/env node`
 # shims, so without node `mise run lint` dies with "env: node: No such file or directory".
