@@ -215,15 +215,21 @@ describe("authMiddleware", () => {
     test("404: rejects a token issued for another audience", async () => {
       // Arrange
       stubJwksFetch();
+      // A unique jwksUrl keeps the self-minted key set out of the cache used by real tokens.
+      const issuer = `${env.AUTH_BASE_URL}/${crypto.randomUUID()}`;
       const token = await mintBearer({
-        iss: env.AUTH_BASE_URL,
+        iss: issuer,
         aud: "https://example.com/other",
         sub: crypto.randomUUID(),
         exp: Math.floor(Date.now() / 1000) + 3600,
       });
 
       // Act
-      const response = await requestProjects(bearerHeaders(token));
+      const response = await app.request(
+        "/api/projects",
+        { headers: bearerHeaders(token) },
+        { ...env, AUTH_BASE_URL: issuer },
+      );
       const body = await response.json();
 
       // Assert
@@ -252,16 +258,22 @@ describe("authMiddleware", () => {
     test("404: rejects an expired token", async () => {
       // Arrange
       stubJwksFetch();
+      // A unique jwksUrl keeps the self-minted key set out of the cache used by real tokens.
+      const issuer = `${env.AUTH_BASE_URL}/${crypto.randomUUID()}`;
       const expired = Math.floor(Date.now() / 1000) - 3600;
       const token = await mintBearer({
-        iss: env.AUTH_BASE_URL,
+        iss: issuer,
         aud: apiAudience,
         sub: crypto.randomUUID(),
         exp: expired,
       });
 
       // Act
-      const response = await requestProjects(bearerHeaders(token));
+      const response = await app.request(
+        "/api/projects",
+        { headers: bearerHeaders(token) },
+        { ...env, AUTH_BASE_URL: issuer },
+      );
       const body = await response.json();
 
       // Assert
