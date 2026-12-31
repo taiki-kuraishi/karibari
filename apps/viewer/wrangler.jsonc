@@ -9,4 +9,6 @@
   },
   "workers_dev": true,
   "preview_urls": false,
+  // Workers Builds runs `wrangler preview` on non-production branches, which fails without this block.
+  "previews": {},
 }
