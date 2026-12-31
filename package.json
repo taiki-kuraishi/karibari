@@ -9,9 +9,9 @@
     ],
     "catalog": {
       "@base-ui/react": "1.10.0",
-      "@better-auth/drizzle-adapter": "1.7.7",
-      "@better-auth/mcp": "1.7.7",
-      "@better-auth/oauth-provider": "1.7.7",
+      "@better-auth/drizzle-adapter": "1.7.16",
+      "@better-auth/mcp": "1.7.16",
+      "@better-auth/oauth-provider": "1.7.16",
       "@cloudflare/vite-plugin": "1.72.1",
       "@cloudflare/vitest-plugin": "1.11.3",
       "@cloudflare/workers-types": "5.20261223.1",
